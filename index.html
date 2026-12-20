@@ -21,9 +21,7 @@
                             butter: { 50: '#fefce8', 100: '#fef3c7', 200: '#fde68a' },
                             berry: { 50: '#fff1f2', 100: '#ffe4e6', 400: '#fb7185', 500: '#f43f5e', 600: '#e11d48' },
                             honey: { 400: '#fbbf24', 500: '#f59e0b', 700: '#b45309' },
-                            sage: { 50: '#ecfdf5', 100: '#d1fae5', 500: '#10b981', 600: '#059669', 700: '#047857' },
-                            brand: { 50: '#ecfdf5', 100: '#d1fae5', 200: '#a7f3d0', 400: '#34d399', 500: '#10b981', 600: '#059669', 700: '#047857' },
-                            warm: { 50: '#fff7ed', 100: '#ffedd5', 200: '#fed7aa', 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' }
+                            sage: { 50: '#ecfdf5', 100: '#d1fae5', 500: '#10b981', 600: '#059669', 700: '#047857' }
                         },
                         fontFamily: { sans: ['Noto Sans TC', 'Quicksand', 'sans-serif'] }
                     }
@@ -64,13 +62,6 @@
             0%, 100% { transform: translateY(0px) rotate(0deg); }
             50% { transform: translateY(-4px) rotate(2deg); }
         }
-        .demo-anim-step {
-            animation: demoPulse 1.4s ease-in-out infinite;
-        }
-        @keyframes demoPulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.03); }
-        }
         @media print {
             .no-print { display: none !important; }
             body { background: white !important; color: #3f2a22 !important; }
@@ -87,7 +78,7 @@
         </div>
     </div>
 
-    <!-- Upgraded Exercise Posture Demonstration & Video Guide Modal -->
+    <!-- Exercise Posture Demonstration & Video Guide Modal -->
     <div id="exercise-demo-modal" class="hidden fixed inset-0 z-50 bg-cocoa-900/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 no-print" onclick="closeExerciseDemoModal(event)">
         <div class="bg-peach-50 rounded-3xl max-w-2xl w-full p-5 md:p-7 shadow-2xl border-2 border-peach-200 space-y-5 animate-fade-in max-h-[92vh] overflow-y-auto" onclick="event.stopPropagation()">
             <div class="flex items-start justify-between gap-3 border-b-2 border-peach-100 pb-4">
@@ -105,7 +96,6 @@
                 </button>
             </div>
 
-            <!-- Interactive Mode Switcher: 3-Stage Posture Illustration vs Guided Video Timer -->
             <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-2 rounded-2xl border-2 border-peach-200">
                 <div class="flex gap-1.5">
                     <button type="button" id="tab-demo-visual" onclick="switchDemoTab('visual')" class="px-3.5 py-2 rounded-xl text-xs font-black bg-sage-600 text-white cursor-pointer flex items-center gap-1.5">
@@ -120,26 +110,22 @@
                 <span id="demo-modal-duration-pill" class="text-xs font-black text-honey-700 bg-butter-100 px-3 py-1 rounded-full">建議 30–45 分鐘</span>
             </div>
 
-            <!-- Tab 1: 3-Stage Vector Demo Illustrations -->
             <div id="demo-panel-visual" class="space-y-3">
                 <div id="demo-modal-illustration" class="bg-gradient-to-br from-butter-50 via-peach-50 to-berry-50 rounded-2xl p-4 border-2 border-butter-200"></div>
                 <div id="demo-modal-tags" class="flex flex-wrap gap-1.5"></div>
             </div>
 
-            <!-- Tab 2: Interactive Guided Coach Timer (Zero external video failure) -->
             <div id="demo-panel-coach" class="hidden bg-gradient-to-br from-cocoa-900 via-cocoa-700 to-sage-700 text-white rounded-2xl p-5 space-y-4">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
                     <div>
                         <span class="text-[11px] font-black uppercase tracking-wider text-butter-200">互動跟練節奏引導</span>
-                        <h4 id="coach-stage-title" class="text-lg font-black">第 1 階段：動態暖身（暖機與關節潤滑）</h4>
+                        <h4 id="coach-stage-title" class="text-lg font-black">第 1 階段：動態暖身</h4>
                     </div>
-                    <div class="text-3xl font-black tabular-nums bg-white/15 px-4 py-1.5 rounded-2xl" id="coach-timer-display">01:00</div>
+                    <div class="text-3xl font-black tabular-nums bg-white/15 px-4 py-1.5 rounded-2xl" id="coach-timer-display">05:00</div>
                 </div>
-                <p id="coach-stage-cue" class="text-xs md:text-sm text-butter-50 leading-relaxed">
-                    雙腳微開、肩膀下沉，配合鼻吸嘴吐做 6 次深呼吸與肩頸轉動。
-                </p>
+                <p id="coach-stage-cue" class="text-xs md:text-sm text-butter-50 leading-relaxed"></p>
                 <div class="w-full bg-white/20 h-2.5 rounded-full overflow-hidden">
-                    <div id="coach-progress-bar" class="bg-honey-400 h-full transition-all duration-500" style="width: 33%"></div>
+                    <div id="coach-progress-bar" class="bg-honey-400 h-full transition-all duration-500" style="width: 15%"></div>
                 </div>
                 <div id="coach-voice-script" class="bg-white/10 border border-white/20 rounded-xl p-3 text-xs text-butter-100 leading-relaxed">
                     <span class="font-black text-honey-400">中文語音引導內容：</span>
@@ -160,20 +146,16 @@
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                     <button type="button" id="btn-coach-toggle" onclick="toggleCoachTimer()" class="bg-sage-500 hover:bg-sage-600 text-white text-xs font-black px-4 py-2.5 rounded-xl cursor-pointer flex items-center gap-1.5">
-                        <i class="fa-solid fa-play"></i>
-                        <span>開始跟練</span>
+                        <i class="fa-solid fa-play"></i><span>開始跟練</span>
                     </button>
                     <button type="button" id="btn-coach-voice" onclick="toggleCoachVoice()" class="bg-honey-400 hover:bg-honey-500 text-cocoa-900 text-xs font-black px-4 py-2.5 rounded-xl cursor-pointer flex items-center gap-1.5">
-                        <i class="fa-solid fa-volume-high"></i>
-                        <span>語音播報：開</span>
+                        <i class="fa-solid fa-volume-high"></i><span>語音播報：開</span>
                     </button>
                     <button type="button" onclick="speakCurrentCoachStage(true)" class="bg-white/20 hover:bg-white/30 text-white text-xs font-black px-3.5 py-2.5 rounded-xl cursor-pointer flex items-center gap-1.5">
-                        <i class="fa-solid fa-rotate-right"></i>
-                        <span>重唸動作說明</span>
+                        <i class="fa-solid fa-rotate-right"></i><span>重唸動作說明</span>
                     </button>
                     <button type="button" onclick="nextCoachStage()" class="bg-butter-100 hover:bg-honey-400 text-cocoa-900 text-xs font-black px-4 py-2.5 rounded-xl cursor-pointer flex items-center gap-1.5">
-                        <i class="fa-solid fa-forward-step"></i>
-                        <span>切換下一階段</span>
+                        <i class="fa-solid fa-forward-step"></i><span>切換下一階段</span>
                     </button>
                     <button type="button" onclick="resetCoachTimer()" class="bg-white/15 hover:bg-white/25 text-white text-xs font-black px-3.5 py-2.5 rounded-xl cursor-pointer">
                         重設
@@ -181,7 +163,6 @@
                 </div>
             </div>
 
-            <!-- Steps -->
             <div class="space-y-2">
                 <div class="text-xs font-black text-cocoa-900 flex items-center gap-1.5">
                     <i class="fa-solid fa-list-check text-sage-600"></i>
@@ -190,7 +171,6 @@
                 <ul id="demo-modal-steps" class="space-y-2 text-xs md:text-sm text-cocoa-700 bg-white p-3.5 rounded-2xl border-2 border-peach-100"></ul>
             </div>
 
-            <!-- Safety Alert -->
             <div class="bg-berry-50 border-2 border-berry-200 rounded-2xl p-3.5 text-xs text-cocoa-900 flex items-start gap-2.5">
                 <i class="fa-solid fa-shield-heart text-berry-600 text-base mt-0.5 flex-shrink-0"></i>
                 <div>
@@ -199,7 +179,6 @@
                 </div>
             </div>
 
-            <!-- Video Search & Curated Tutorial Links -->
             <div class="bg-white border-2 border-peach-200 rounded-2xl p-3.5 space-y-2.5">
                 <div class="text-xs font-black text-cocoa-900 flex items-center justify-between gap-2 flex-wrap">
                     <span><i class="fa-brands fa-youtube text-berry-600 mr-1"></i>教學影片快速入口（中文關鍵字優化）</span>
@@ -207,12 +186,10 @@
                 </div>
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
                     <a id="demo-modal-video-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 bg-berry-600 hover:bg-berry-500 text-white text-xs font-black px-4 py-3 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
-                        <i class="fa-brands fa-youtube text-base"></i>
-                        <span>開啟 YouTube 動作教學影片</span>
+                        <i class="fa-brands fa-youtube text-base"></i><span>開啟 YouTube 動作教學影片</span>
                     </a>
                     <a id="demo-modal-shorts-link" href="#" target="_blank" rel="noopener noreferrer" class="bg-butter-100 hover:bg-honey-400 text-cocoa-900 text-xs font-black px-4 py-3 rounded-xl transition-colors flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-clapperboard"></i>
-                        <span>搜尋短影音示範</span>
+                        <i class="fa-solid fa-clapperboard"></i><span>搜尋短影音示範</span>
                     </a>
                     <button type="button" onclick="closeExerciseDemoModal()" class="bg-sage-600 hover:bg-sage-700 text-white text-xs font-black px-5 py-3 rounded-xl transition-colors cursor-pointer">
                         我知道了
@@ -224,7 +201,6 @@
 
     <!-- Main Container -->
     <div class="max-w-4xl mx-auto w-full px-4 py-5 md:py-8 space-y-6">
-        <!-- Header -->
         <header class="no-print space-y-4">
             <div class="kawaii-card rounded-3xl p-4 md:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div class="flex items-center gap-3.5">
@@ -243,7 +219,7 @@
                     <div class="text-center sm:text-left">
                         <div class="inline-flex items-center gap-2 bg-sage-100 text-sage-700 border border-sage-500/30 px-3 py-0.5 rounded-full text-xs font-black mb-1">
                             <span class="w-2 h-2 rounded-full bg-sage-500 animate-pulse"></span>
-                            <span>青少年情緒與 8 週運動健康追蹤系統（完整示範圖解版）</span>
+                            <span>青少年情緒與 8 週運動健康追蹤系統（轉介支援＋運動處方版）</span>
                         </div>
                         <h1 class="text-2xl md:text-3xl font-black text-cocoa-900 tracking-tight">
                             貝克憂鬱量表 (BDI-II) 🌿
@@ -257,17 +233,14 @@
 
             <nav aria-label="主要功能導覽" class="kawaii-card rounded-2xl p-2 flex flex-wrap items-center justify-center gap-2">
                 <button type="button" id="nav-btn-home" onclick="resetAssessment()" class="px-3.5 py-2 rounded-xl text-xs md:text-sm font-black flex items-center gap-1.5 transition-all cursor-pointer bg-butter-100 text-cocoa-900 border border-honey-400/60 hover:bg-butter-200">
-                    <i class="fa-solid fa-house text-honey-700"></i>
-                    <span>首頁／測驗選擇</span>
+                    <i class="fa-solid fa-house text-honey-700"></i><span>首頁／測驗選擇</span>
                 </button>
                 <button type="button" id="nav-btn-checkin" onclick="handleTopNavCheckinClick()" class="px-4 py-2 rounded-xl text-xs md:text-sm font-black flex items-center gap-2 transition-all cursor-pointer bg-sage-600 hover:bg-sage-700 text-white shadow-sm">
-                    <i class="fa-solid fa-calendar-check"></i>
-                    <span>運動打卡區</span>
+                    <i class="fa-solid fa-calendar-check"></i><span>運動打卡區</span>
                     <span id="nav-checkin-counter" class="bg-white text-sage-700 text-[11px] px-2 py-0.5 rounded-full font-black">未解鎖</span>
                 </button>
                 <button type="button" id="nav-btn-settlement" onclick="handleTopNavSettlementClick()" class="px-3.5 py-2 rounded-xl text-xs md:text-sm font-black flex items-center gap-1.5 transition-all cursor-pointer bg-berry-600 hover:bg-berry-500 text-white shadow-sm">
-                    <i class="fa-solid fa-award"></i>
-                    <span>完成結算頁</span>
+                    <i class="fa-solid fa-award"></i><span>完成結算頁</span>
                 </button>
             </nav>
         </header>
@@ -299,18 +272,18 @@
                 <div class="md:col-span-7 space-y-5">
                     <div class="inline-flex items-center gap-2 bg-berry-100 text-berry-600 border border-berry-200 text-xs px-3 py-1 rounded-full font-black">
                         <i class="fa-solid fa-shield-heart"></i>
-                        <span>100% 匿名本機儲存 • 32 項運動三階段示範圖解</span>
+                        <span>100% 匿名本機儲存 • 中度以上自動附轉介資源＋運動處方</span>
                     </div>
                     <h2 class="text-xl md:text-2xl font-black text-cocoa-900 leading-snug">請選擇目前要進行的階段</h2>
                     <p class="text-cocoa-700 text-sm md:text-base leading-relaxed font-medium">
-                        <strong>先完成「① 前測」</strong>後，系統會提供個人化解析與<strong>完整 32 項運動三階段示範圖解＋跟練計時器</strong>，並解鎖<strong>「② 運動打卡區」</strong>；滿 8 週後進行<strong>「③ 8 週後測」</strong>！
+                        <strong>先完成「① 前測」</strong>後，系統會提供個人化解析、<strong>中度以上轉介支援資訊</strong>、<strong>完整 12 項運動三階段示範圖解＋跟練計時器</strong>，並解鎖<strong>「② 運動打卡區」</strong>；滿 8 週後進行<strong>「③ 8 週後測」</strong>！
                     </p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <button type="button" id="phase-btn-pre" onclick="selectTestPhase('pre')" class="text-left p-4 rounded-2xl border-2 border-sage-600 bg-sage-50 shadow-sm transition-all cursor-pointer flex items-start gap-3">
                             <div id="phase-radio-pre" class="w-5 h-5 rounded-full border-2 border-sage-700 bg-sage-700 text-white flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-check text-[10px]"></i></div>
                             <div>
                                 <div class="font-black text-cocoa-900 text-sm md:text-base">① 前測（初始評估）</div>
-                                <p class="text-xs text-cocoa-700 mt-1">21 題量表，完成後查看解析、運動示範與解鎖打卡區。</p>
+                                <p class="text-xs text-cocoa-700 mt-1">21 題量表，完成後查看解析、轉介指引、運動示範與解鎖打卡區。</p>
                             </div>
                         </button>
                         <button type="button" id="phase-btn-post" onclick="selectTestPhase('post')" class="text-left p-4 rounded-2xl border-2 border-peach-200 bg-white hover:border-berry-400 transition-all cursor-pointer flex items-start gap-3">
@@ -339,7 +312,7 @@
                     <div class="w-full max-w-[310px] bg-gradient-to-b from-butter-100 via-peach-100 to-berry-100 border-2 border-honey-400 rounded-3xl p-5 text-center space-y-3 float-slow">
                         <div class="text-4xl">🏃‍♀️🌿🍓</div>
                         <div class="font-black text-cocoa-900 text-base">前測 → 運動打卡 → 後測</div>
-                        <p class="text-xs text-cocoa-700">每項運動皆附「暖身／執行／收操」三階段向量示範圖、互動跟練計時器與 YouTube 教學連結。</p>
+                        <p class="text-xs text-cocoa-700">中度以上自動提供轉介管道與溝通摘要，並保留安全運動處方與姿勢示範。</p>
                         <div class="inline-flex items-center gap-1.5 bg-white px-3 py-1 rounded-full text-xs font-black text-berry-600 border border-berry-200">
                             <span id="welcome-phase-pill">目前選擇：前測</span>
                         </div>
@@ -487,10 +460,7 @@
                     <p id="result-desc" class="text-sm text-cocoa-700 leading-relaxed"></p>
                     <div class="pt-2 space-y-1.5">
                         <div class="flex justify-between text-[11px] font-black text-cocoa-500">
-                            <span>0-13 正常</span>
-                            <span>14-19 輕度</span>
-                            <span>20-28 中度</span>
-                            <span>29-63 重度</span>
+                            <span>0-13 正常</span><span>14-19 輕度</span><span>20-28 中度</span><span>29-63 重度</span>
                         </div>
                         <div class="h-2.5 w-full rounded-full overflow-hidden flex gap-0.5 bg-peach-100 p-0.5">
                             <div class="h-full bg-sage-500 rounded-l-full" style="width:22%"></div>
@@ -502,12 +472,70 @@
                 </div>
             </div>
 
+            <!-- Moderate+ Referral Resources Card -->
+            <div id="referral-resources-card" class="hidden kawaii-soft rounded-3xl p-6 md:p-8 border-2 border-berry-500 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-berry-200 pb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-berry-600 text-white flex items-center justify-center text-xl flex-shrink-0">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                        </div>
+                        <div>
+                            <span id="referral-urgency-badge" class="inline-block text-[11px] font-black bg-berry-100 text-berry-600 border border-berry-200 px-2.5 py-0.5 rounded-full">中度以上建議轉介</span>
+                            <h3 class="text-lg md:text-xl font-black text-cocoa-900 mt-1">專業轉介與求助資源（仍可搭配溫和運動處方）</h3>
+                        </div>
+                    </div>
+                    <button type="button" onclick="copyReferralSummary()" class="bg-berry-600 hover:bg-berry-500 text-white text-xs font-black px-4 py-2.5 rounded-xl cursor-pointer flex items-center gap-1.5 self-start sm:self-auto no-print">
+                        <i class="fa-regular fa-copy"></i><span>複製轉介摘要</span>
+                    </button>
+                </div>
+
+                <div id="referral-crisis-alert" class="hidden bg-berry-600 text-white rounded-2xl p-4 text-xs md:text-sm font-bold flex items-start gap-3">
+                    <i class="fa-solid fa-triangle-exclamation text-xl mt-0.5 flex-shrink-0"></i>
+                    <div>
+                        <div class="font-black text-sm md:text-base">偵測到自傷／自殺意念指標偏高，請優先啟動安全支持</div>
+                        <p class="text-berry-50 mt-0.5">請不要獨自承受，立刻撥打 <a href="tel:1925" class="underline font-black text-white hover:text-butter-200">1925</a> 或聯繫家長、校護、輔導老師與急診／身心科醫師。</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-white rounded-2xl p-4 border-2 border-peach-200 space-y-2">
+                        <div class="font-black text-sm text-berry-600 flex items-center gap-1.5"><i class="fa-solid fa-phone-volume"></i><span>24 小時免費專線（台灣）</span></div>
+                        <ul class="text-xs text-cocoa-700 space-y-1.5 leading-relaxed">
+                            <li><a href="tel:1925" class="font-black text-berry-600 underline hover:text-berry-500">1925</a> 衛福部安心專線（依舊愛我，24H）</li>
+                            <li><a href="tel:1980" class="font-black text-berry-600 underline hover:text-berry-500">1980</a> 張老師專線（青少年／家庭輔導）</li>
+                            <li><a href="tel:1995" class="font-black text-berry-600 underline hover:text-berry-500">1995</a> 生命線協談專線（24H）｜<a href="https://www.life1995.org.tw/?aid=2&iid=2" target="_blank" rel="noopener noreferrer" class="text-berry-600 font-bold underline hover:text-berry-500">官網</a></li>
+                        </ul>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border-2 border-peach-200 space-y-2">
+                        <div class="font-black text-sm text-sage-700 flex items-center gap-1.5"><i class="fa-solid fa-school"></i><span>校園與社區輔導轉介</span></div>
+                        <ul class="text-xs text-cocoa-700 space-y-1.5 leading-relaxed">
+                            <li><strong>學校輔導室／駐校心理師：</strong>預約個別晤談或轉介評估。</li>
+                            <li><strong>社區心理衛生中心：</strong><a href="https://dep.mohw.gov.tw/domhaoh/cp-6435-70356-107.html" target="_blank" rel="noopener noreferrer" class="text-berry-600 font-bold underline hover:text-berry-500">全國社區心理衛生中心</a>／<a href="https://dep.mohw.gov.tw/DOMHAOH/np-4558-107.html" target="_blank" rel="noopener noreferrer" class="text-berry-600 font-bold underline hover:text-berry-500">各縣市社區心理諮商服務一覽表</a>。</li>
+                            <li><strong>家庭與導師溝通：</strong>可出示本頁摘要請求陪同就醫。</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border-2 border-peach-200 space-y-2">
+                        <div class="font-black text-sm text-cocoa-900 flex items-center gap-1.5"><i class="fa-solid fa-user-doctor"></i><span>醫療與運動並行原則</span></div>
+                        <ul class="text-xs text-cocoa-700 space-y-1.5 leading-relaxed">
+                            <li><strong>身心科／兒青精神科：</strong>評估睡眠、情緒與治療選項。</li>
+                            <li><strong>運動處方定位：</strong>作為輔助調適，優先選低～中強度。</li>
+                            <li><strong>彈性打卡：</strong>狀態不佳時可改 10 分鐘微運動或休息。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-butter-50 border border-butter-200 rounded-2xl p-3.5 text-xs text-cocoa-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <span id="referral-summary-preview" class="font-bold text-cocoa-900"></span>
+                    <a href="https://dep.mohw.gov.tw/DOMHAOH/cp-328-88642-107.html" target="_blank" rel="noopener noreferrer" class="text-berry-600 font-black hover:underline flex-shrink-0">
+                        衛福部心理健康資源彙整表 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+
             <div id="radar-analysis-card" class="kawaii-soft rounded-3xl p-6 md:p-8 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-peach-200 pb-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-11 h-11 rounded-2xl bg-butter-100 border border-honey-400 flex items-center justify-center text-berry-600 text-lg">
-                            <i class="fa-solid fa-chart-pie"></i>
-                        </div>
+                        <div class="w-11 h-11 rounded-2xl bg-butter-100 border border-honey-400 flex items-center justify-center text-berry-600 text-lg"><i class="fa-solid fa-chart-pie"></i></div>
                         <div>
                             <span class="text-xs font-black text-berry-600">個人化心理與生理向度解析</span>
                             <h3 class="text-lg md:text-xl font-black text-cocoa-900">你的四大身心指標雷達與貼心調適建議</h3>
@@ -515,34 +543,17 @@
                     </div>
                     <span class="bg-butter-100 text-cocoa-900 border border-honey-400 px-3.5 py-1 rounded-full text-xs font-black">四大指標視覺化雷達圖</span>
                 </div>
-
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                     <div class="lg:col-span-5 bg-white rounded-3xl border-2 border-peach-200 p-4 flex flex-col items-center space-y-3">
                         <div class="flex flex-wrap justify-center gap-2 text-xs font-black">
                             <span class="px-3 py-1 rounded-full bg-sage-50 text-sage-700 border border-sage-300">● 前測身心基準指數</span>
-                            <span id="radar-post-legend" class="hidden px-3 py-1 rounded-full bg-berry-50 text-berry-600 border border-berry-300">● 8 週後測身心狀態指數（兩圖疊加對比）</span>
+                            <span id="radar-post-legend" class="hidden px-3 py-1 rounded-full bg-berry-50 text-berry-600 border border-berry-300">● 8 週後測身心狀態指數</span>
                         </div>
                         <div id="radar-svg-container" class="w-full max-w-[300px]"></div>
-                        <p class="text-[11px] text-cocoa-500 text-center leading-relaxed">
-                            ※ 雷達面積越往外擴展代表該向度「身心健康與活力狀態越佳（0–100 分）」；後測時將自動把前後測兩張雷達圖疊在一起對比。
-                        </p>
                     </div>
-                    <div class="lg:col-span-7 space-y-3">
-                        <div class="text-xs font-black text-cocoa-900 flex items-center gap-2">
-                            <i class="fa-solid fa-layer-group text-sage-700"></i>
-                            <span>貼心調適建議四大項（依雷達指標動態生成）</span>
-                        </div>
-                        <div id="radar-advice-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-                    </div>
+                    <div id="radar-advice-grid" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                 </div>
-
-                <div class="bg-butter-50 border-2 border-butter-200 rounded-2xl p-4 space-y-1">
-                    <div class="text-xs md:text-sm font-black text-cocoa-900 flex items-center gap-2">
-                        <i class="fa-solid fa-circle-plus text-berry-600"></i>
-                        <span>專屬個人化解析與前後變化觀察：</span>
-                    </div>
-                    <p id="radar-personal-observation" class="text-xs md:text-sm text-cocoa-700 leading-relaxed"></p>
-                </div>
+                <p id="radar-personal-observation" class="bg-butter-50 border-2 border-butter-200 rounded-2xl p-4 text-xs md:text-sm text-cocoa-700 leading-relaxed"></p>
             </div>
 
             <div id="pre-post-comparison-card" class="hidden kawaii-soft rounded-3xl p-6 md:p-8 border-2 border-berry-400 space-y-4">
@@ -551,21 +562,9 @@
                     <span id="compare-days-badge" class="bg-berry-100 text-berry-600 text-xs font-black px-3 py-1 rounded-full">間隔 0 天</span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-center">
-                    <div class="bg-white rounded-2xl p-4 border border-peach-200">
-                        <div class="text-xs font-bold text-cocoa-500">前測基準得分</div>
-                        <div id="compare-pre-score" class="text-3xl font-black text-cocoa-900 mt-1">0 分</div>
-                        <div id="compare-pre-date" class="text-xs text-cocoa-500 mt-1">-</div>
-                    </div>
-                    <div class="bg-sage-50 rounded-2xl p-4 border border-sage-300">
-                        <div class="text-xs font-bold text-sage-700">8 週後測得分</div>
-                        <div id="compare-post-score" class="text-3xl font-black text-sage-700 mt-1">0 分</div>
-                        <div id="compare-post-date" class="text-xs text-cocoa-500 mt-1">-</div>
-                    </div>
-                    <div class="bg-berry-50 rounded-2xl p-4 border border-berry-200">
-                        <div class="text-xs font-bold text-berry-600">分數變化幅度</div>
-                        <div id="compare-delta-text" class="text-2xl font-black text-berry-600 mt-1">持平</div>
-                        <div id="compare-delta-sub" class="text-xs font-bold text-cocoa-700 mt-1">持續追蹤</div>
-                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-peach-200"><div class="text-xs font-bold text-cocoa-500">前測基準得分</div><div id="compare-pre-score" class="text-3xl font-black text-cocoa-900 mt-1">0 分</div><div id="compare-pre-date" class="text-xs text-cocoa-500 mt-1">-</div></div>
+                    <div class="bg-sage-50 rounded-2xl p-4 border border-sage-300"><div class="text-xs font-bold text-sage-700">8 週後測得分</div><div id="compare-post-score" class="text-3xl font-black text-sage-700 mt-1">0 分</div><div id="compare-post-date" class="text-xs text-cocoa-500 mt-1">-</div></div>
+                    <div class="bg-berry-50 rounded-2xl p-4 border border-berry-200"><div class="text-xs font-bold text-berry-600">分數變化幅度</div><div id="compare-delta-text" class="text-2xl font-black text-berry-600 mt-1">持平</div><div id="compare-delta-sub" class="text-xs font-bold text-cocoa-700 mt-1">持續追蹤</div></div>
                 </div>
                 <div id="compare-summary-line" class="bg-white rounded-2xl px-4 py-3 border border-peach-200 text-xs md:text-sm font-bold text-cocoa-900"></div>
             </div>
@@ -574,29 +573,18 @@
                 <h3 class="text-lg md:text-xl font-black text-cocoa-900 border-b border-peach-200 pb-3">心情溫度計 &amp; 運動時是否有壓力</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="bg-white rounded-2xl p-4 border border-peach-200 space-y-1.5">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-black text-cocoa-700">心情溫度計（BSRS-5 前 5 題）</span>
-                            <span id="post-bsrs-badge" class="bg-sage-100 text-sage-700 text-xs font-black px-2.5 py-0.5 rounded-full">適應良好</span>
-                        </div>
+                        <div class="flex items-center justify-between"><span class="text-xs font-black text-cocoa-700">心情溫度計（BSRS-5 前 5 題）</span><span id="post-bsrs-badge" class="bg-sage-100 text-sage-700 text-xs font-black px-2.5 py-0.5 rounded-full">適應良好</span></div>
                         <div class="text-2xl font-black text-cocoa-900"><span id="post-bsrs-score">0</span> <span class="text-xs font-bold text-cocoa-500">/ 20 分（附加題：<span id="post-bsrs-q6">0</span> 分）</span></div>
-                        <p class="text-xs text-cocoa-600">最近一週身心困擾摘要已更新。</p>
                     </div>
                     <div class="bg-berry-50/70 rounded-2xl p-4 border border-berry-200 space-y-1.5">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-black text-berry-600">8 週運動時是否有壓力</span>
-                            <span id="post-stress-badge" class="bg-white text-berry-600 text-xs font-black px-2.5 py-0.5 rounded-full border border-berry-200">微幅壓力</span>
-                        </div>
+                        <div class="flex items-center justify-between"><span class="text-xs font-black text-berry-600">8 週運動時是否有壓力</span><span id="post-stress-badge" class="bg-white text-berry-600 text-xs font-black px-2.5 py-0.5 rounded-full border border-berry-200">微幅壓力</span></div>
                         <div id="post-stress-title" class="text-lg font-black text-cocoa-900"></div>
                         <p id="post-stress-desc" class="text-xs text-cocoa-700 leading-relaxed"></p>
                     </div>
                 </div>
-
                 <div class="bg-butter-50 border-2 border-butter-200 rounded-2xl p-4 md:p-5 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <div class="text-xs font-black text-berry-600">💡 覺得原本運動不適合或無法負荷？</div>
-                            <h4 class="text-base md:text-lg font-black text-cocoa-900">為你推薦替代運動方案</h4>
-                        </div>
+                        <div><div class="text-xs font-black text-berry-600">💡 替代運動方案</div><h4 class="text-base md:text-lg font-black text-cocoa-900">為你推薦替代運動方案</h4></div>
                         <div id="post-stress-reasons-pills" class="flex flex-wrap gap-1.5"></div>
                     </div>
                     <div id="post-alternative-exercises-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
@@ -608,21 +596,13 @@
                     <div>
                         <span class="text-xs font-black text-sage-700">📅 8 週運動提醒行事曆</span>
                         <h3 class="text-base md:text-lg font-black text-cocoa-900">將每週運動與 8 週後測提醒加入手機或 Google 行事曆</h3>
-                        <p class="text-xs text-cocoa-600">支援下載 <code>.ics</code> 匯入 iPhone／Android 內建行事曆，或一鍵開啟 Google 行事曆建立提醒。</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
                         <label class="inline-flex items-center gap-1.5 text-xs font-bold bg-white px-3 py-2 rounded-xl border border-peach-200">
-                            <span>提醒時間</span>
-                            <input id="reminder-time-input" type="time" value="18:30" class="font-black text-cocoa-900">
+                            <span>提醒時間</span><input id="reminder-time-input" type="time" value="18:30" class="font-black text-cocoa-900">
                         </label>
-                        <button type="button" onclick="downloadMobileCalendarICS()" class="bg-sage-600 hover:bg-sage-700 text-white text-xs font-black px-4 py-2.5 rounded-xl cursor-pointer flex items-center gap-1.5">
-                            <i class="fa-solid fa-mobile-screen-button"></i>
-                            <span>下載手機行事曆 (.ics)</span>
-                        </button>
-                        <button type="button" onclick="openGoogleCalendarReminder()" class="bg-honey-500 hover:bg-honey-600 text-cocoa-900 text-xs font-black px-4 py-2.5 rounded-xl cursor-pointer flex items-center gap-1.5">
-                            <i class="fa-brands fa-google"></i>
-                            <span>加入 Google 行事曆</span>
-                        </button>
+                        <button type="button" onclick="downloadMobileCalendarICS()" class="bg-sage-600 hover:bg-sage-700 text-white text-xs font-black px-4 py-2.5 rounded-xl cursor-pointer flex items-center gap-1.5"><i class="fa-solid fa-mobile-screen-button"></i><span>下載 (.ics)</span></button>
+                        <button type="button" onclick="openGoogleCalendarReminder()" class="bg-honey-500 hover:bg-honey-600 text-cocoa-900 text-xs font-black px-4 py-2.5 rounded-xl cursor-pointer flex items-center gap-1.5"><i class="fa-brands fa-google"></i><span>Google 行事曆</span></button>
                     </div>
                 </div>
             </div>
@@ -630,12 +610,11 @@
             <div id="exercise-prescription-card" class="bg-gradient-to-br from-cocoa-900 via-cocoa-700 to-berry-600 rounded-3xl p-6 md:p-8 text-white shadow-xl space-y-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <span class="text-xs text-butter-200 font-bold uppercase">完整 32 項有氧處方 • 姿勢示範圖解＋跟練計時器</span>
+                        <span class="text-xs text-butter-200 font-bold uppercase">完整有氧處方 • 姿勢示範圖解＋跟練計時器</span>
                         <h3 class="text-xl font-black">專屬青少年「運動能量解鎖處方」</h3>
                     </div>
-                    <span class="bg-white/15 px-3 py-1.5 rounded-xl text-xs font-bold">已篩選 <span id="ex-count-text">32</span> 項</span>
+                    <span class="bg-white/15 px-3 py-1.5 rounded-xl text-xs font-bold">已篩選 <span id="ex-count-text">0</span> 項</span>
                 </div>
-
                 <div class="bg-white/15 rounded-2xl p-4 space-y-3 no-print">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold text-butter-200">身體限制篩選（可複選）</span>
@@ -643,10 +622,8 @@
                     </div>
                     <div id="exclusion-checkboxes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
                 </div>
-
                 <div id="ex-category-pills" class="flex flex-wrap gap-1.5"></div>
                 <div id="ex-type-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
-
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
                     <div class="bg-white/15 rounded-2xl p-3.5"><span class="text-xs text-butter-100 block">頻率</span><strong id="ex-freq" class="text-sm"></strong></div>
                     <div class="bg-white/15 rounded-2xl p-3.5"><span class="text-xs text-butter-100 block">單次時間</span><strong id="ex-duration" class="text-sm"></strong></div>
@@ -662,7 +639,6 @@
             </div>
         </section>
 
-        <!-- Footer: Clinical Safety, Privacy, Academic Sources & CC License (from image_b0dbed.png) -->
         <footer class="kawaii-card rounded-3xl p-6 md:p-7 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-peach-200 pb-4">
                 <div class="flex items-center gap-2.5">
@@ -670,41 +646,13 @@
                     <h2 class="text-base md:text-lg font-black text-cocoa-900">臨床安全聲明、隱私保護、量表學術出處與創用 CC 授權</h2>
                 </div>
                 <span class="inline-flex items-center gap-1.5 bg-sage-50 text-sage-700 border border-sage-200 px-3.5 py-1.5 rounded-full text-xs font-black">
-                    <i class="fa-regular fa-closed-captioning text-sm"></i>
-                    <span>CC BY-NC-SA 4.0 創用 CC 授權</span>
+                    <i class="fa-regular fa-closed-captioning text-sm"></i><span>CC BY-NC-SA 4.0 創用 CC 授權</span>
                 </span>
             </div>
-
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="bg-white rounded-2xl p-4 border border-peach-200 space-y-2">
-                    <div class="flex items-center gap-2 font-black text-cocoa-900 text-sm">
-                        <i class="fa-solid fa-lock text-sage-600"></i>
-                        <span>隱私保護聲明</span>
-                    </div>
-                    <p class="text-xs md:text-sm text-cocoa-700 leading-relaxed">
-                        100% 匿名儲存於瀏覽器 LocalStorage，不上傳伺服器；可隨時於首頁清除。
-                    </p>
-                </div>
-
-                <div class="bg-white rounded-2xl p-4 border border-peach-200 space-y-2">
-                    <div class="flex items-center gap-2 font-black text-cocoa-900 text-sm">
-                        <i class="fa-solid fa-book-open text-berry-600"></i>
-                        <span>量表與實證出處</span>
-                    </div>
-                    <p class="text-xs md:text-sm text-cocoa-700 leading-relaxed">
-                        BDI-II (Beck et al., 1996)、心情溫度計 (BSRS-5)、青少年運動干預參考 Wang et al. (2022)。
-                    </p>
-                </div>
-
-                <div class="bg-butter-50 rounded-2xl p-4 border border-butter-200 space-y-2">
-                    <div class="flex items-center gap-2 font-black text-cocoa-900 text-sm">
-                        <i class="fa-solid fa-stethoscope text-honey-700"></i>
-                        <span>臨床安全與免責</span>
-                    </div>
-                    <p class="text-xs md:text-sm text-cocoa-700 leading-relaxed">
-                        僅供自我覺察與健康促進，非醫療診斷。採 CC BY-NC-SA 4.0 授權。
-                    </p>
-                </div>
+                <div class="bg-white rounded-2xl p-4 border border-peach-200 space-y-2"><div class="font-black text-cocoa-900 text-sm"><i class="fa-solid fa-lock text-sage-600 mr-1.5"></i>隱私保護聲明</div><p class="text-xs text-cocoa-700">100% 匿名儲存於瀏覽器 LocalStorage，不上傳伺服器。</p></div>
+                <div class="bg-white rounded-2xl p-4 border border-peach-200 space-y-2"><div class="font-black text-cocoa-900 text-sm"><i class="fa-solid fa-book-open text-berry-600 mr-1.5"></i>量表與實證出處</div><p class="text-xs text-cocoa-700">BDI-II (Beck et al., 1996)、BSRS-5、青少年運動干預參考 Wang et al. (2022)。</p></div>
+                <div class="bg-butter-50 rounded-2xl p-4 border border-butter-200 space-y-2"><div class="font-black text-cocoa-900 text-sm"><i class="fa-solid fa-stethoscope text-honey-700 mr-1.5"></i>臨床安全與免責</div><p class="text-xs text-cocoa-700">僅供自我覺察與健康促進，非醫療診斷。</p></div>
             </div>
         </footer>
     </div>
@@ -768,7 +716,7 @@
                 { label: "2. 執行", cue: "核心穩定" },
                 { label: "3. 收操", cue: "深呼吸緩降" }
             ];
-            const panels = stages.map((st, idx) => {
+            return `<div class="grid grid-cols-3 gap-2.5 w-full">` + stages.map((st, idx) => {
                 const armAngle = idx === 1 ? -22 : 10;
                 const legSpread = idx === 1 ? 14 : 6;
                 return `
@@ -786,43 +734,22 @@
                     <span class="text-[11px] font-black text-cocoa-900 mt-1">${st.label}</span>
                     <span class="text-[10px] text-cocoa-500">${st.cue}</span>
                 </div>`;
-            }).join('');
-            return `<div class="grid grid-cols-3 gap-2.5 w-full">${panels}</div>`;
+            }).join('') + `</div>`;
         }
 
         const aerobicExercisesDB = [
             { id: "brisk_walk", name: "戶外快走／健走", category: "低衝擊有氧", intensityLabel: "低～中強度", durationTag: "30–45 分鐘", emoji: "🚶‍♂️", accent: "#059669", poseType: "legs", summary: "最安全好上手的有氧運動，維持雙腳交替著地、零跳躍衝擊。", excludesWhen: ["knee_ankle", "indoor_only"], tags: ["零跳躍衝擊", "免器材"], steps: ["抬頭挺胸、視線看向前方 10–15 公尺。", "手肘微彎約 90 度自然擺動。", "腳跟先輕柔著地再過渡到前腳掌。"], safety: "穿著具緩衝鞋墊的運動鞋。", videoQuery: "青少年 正確健走 快走姿勢 教學" },
-            { id: "slow_jogging", name: "原地超慢跑／輕鬆慢跑", category: "居家／心肺有氧", intensityLabel: "中等強度", durationTag: "20–35 分鐘", emoji: "🏃", accent: "#f59e0b", poseType: "legs", summary: "以每分鐘約 180 步的小步幅輕鬆跑動，促進腦內啡分泌。", excludesWhen: ["knee_ankle", "no_jump", "asthma_breath"], tags: ["小空間可做", "免器材"], steps: ["保持微笑速度，仍能輕鬆聊天。", "縮小步幅、提高步頻。", "前腳掌輕輕落地避免跺腳。"], safety: "住樓上怕震動或膝踝傷勢請改選。", videoQuery: "超慢跑 正確姿勢 節拍器 教學" },
+            { id: "breathing_walk_snack", name: "微運動散步（每次 10 分鐘）", category: "低衝擊有氧", intensityLabel: "極低強度", durationTag: "10–15 分鐘", emoji: "🍃", accent: "#059669", poseType: "legs", summary: "一天分 2–3 次、每次 10 分鐘輕鬆走動，情緒低落或中度以上首選。", excludesWhen: ["knee_ankle", "indoor_only"], tags: ["零壓力微習慣", "疲倦期適用"], steps: ["設定 10 分鐘計時。", "4 秒吸氣、6 秒吐氣。", "結束後回來打卡。"], safety: "頭暈或疼痛改坐姿呼吸。", videoQuery: "10分鐘 紓壓散步 正念走路 教學" },
+            { id: "flow_yoga_stretch", name: "流動瑜珈與動態伸展有氧", category: "低衝擊身心調節", intensityLabel: "低強度有氧", durationTag: "25–40 分鐘", emoji: "🧘", accent: "#059669", poseType: "arms", summary: "呼吸與伸展串聯，舒緩焦慮與助眠。", excludesWhen: ["knee_ankle"], tags: ["安撫自律神經", "氣喘友善"], steps: ["鼻吸嘴吐深長呼吸。", "貓牛式與下犬式交替。", "溫和拉伸即可。"], safety: "跪地不適可墊毛巾。", videoQuery: "初學者 流動瑜珈 舒緩焦慮 教學" },
+            { id: "taichi_baduanjin", name: "太極有氧／八段錦流暢操", category: "溫和身心有氧", intensityLabel: "低強度有氧", durationTag: "20–30 分鐘", emoji: "☯️", accent: "#059669", poseType: "arms", summary: "圓融緩慢、穩定重心，調節焦慮與專注力。", excludesWhen: ["knee_ankle"], tags: ["極度溫和", "房間可練"], steps: ["雙腳與肩同寬。", "跟隨口令緩慢伸展。", "保持均勻呼吸。"], safety: "膝蓋不適可調高站姿。", videoQuery: "八段錦 完整口令版 教學" },
+            { id: "rhythm_dance", name: "節奏有氧舞蹈／體感韻律舞", category: "居家趣味有氧", intensityLabel: "中等強度", durationTag: "25–40 分鐘", emoji: "💃", accent: "#e11d48", poseType: "arms", summary: "跟著音樂節拍擺動，在房間裡提升多巴胺。", excludesWhen: ["knee_ankle", "no_jump"], tags: ["音樂紓壓", "房間可做"], steps: ["從踏併步開始熱身。", "膝蓋保持微彎彈性。", "串聯 3–4 首喜歡歌曲。"], safety: "周圍預留至少 1.5 公尺空間。", videoQuery: "居家有氧舞蹈 流行音樂 教學" },
+            { id: "pilates_core_flow", name: "皮拉提斯核心律動有氧", category: "低衝擊身心調節", intensityLabel: "低～中強度", durationTag: "20–30 分鐘", emoji: "🪶", accent: "#059669", poseType: "arms", summary: "結合呼吸與核心穩定，改善久坐姿勢。", excludesWhen: ["back_waist"], tags: ["改善久坐", "護關節"], steps: ["側向擴張呼吸。", "緩慢控制節奏。", "全程不憋氣。"], safety: "急性腰痛暫停捲腹。", videoQuery: "初學者 皮拉提斯 核心有氧 教學" },
             { id: "indoor_cycling", name: "室內腳踏車／飛輪有氧", category: "器材低衝擊", intensityLabel: "低～高可調", durationTag: "30–45 分鐘", emoji: "🚴‍♂️", accent: "#059669", poseType: "legs", summary: "由坐墊支撐體重，對膝蓋與腳踝幾乎零地面衝擊。", excludesWhen: ["no_equipment", "knee_ankle"], tags: ["零地面衝擊", "可自主控速"], steps: ["坐墊高度與髖骨同高。", "背部打直微向前傾。", "畫圓均勻踩踏。"], safety: "急性膝蓋發炎疼痛期請先休息。", videoQuery: "室內飛輪 腳踏車 正確坐墊高度 姿勢教學" },
             { id: "swimming_water_walk", name: "游泳／水中健走", category: "水中護關節", intensityLabel: "低衝擊全身", durationTag: "30–45 分鐘", emoji: "🏊‍♂️", accent: "#0284c7", poseType: "arms", summary: "水的浮力可抵銷約 80% 體重負荷，關節友善首選。", excludesWhen: ["no_water", "indoor_only"], tags: ["浮力零負擔", "護膝護腰"], steps: ["在及胸水深大步健走。", "雙臂在水中前後划水。", "下水前先做暖身。"], safety: "請在有救生員的泳池進行。", videoQuery: "水中健走 游泳有氧 關節保護 教學" },
-            { id: "rhythm_dance", name: "節奏有氧舞蹈／體感韻律舞", category: "居家趣味有氧", intensityLabel: "中等強度", durationTag: "25–40 分鐘", emoji: "💃", accent: "#e11d48", poseType: "arms", summary: "跟著音樂節拍擺動，在房間裡提升多巴胺。", excludesWhen: ["knee_ankle", "no_jump"], tags: ["音樂紓壓", "房間可做"], steps: ["從踏併步開始熱身。", "膝蓋保持微彎彈性。", "串聯 3–4 首喜歡歌曲。"], safety: "周圍預留至少 1.5 公尺空間。", videoQuery: "居家有氧舞蹈 流行音樂 教學" },
-            { id: "badminton_tabletennis", name: "羽球／桌球輕鬆對打", category: "同儕互動球類", intensityLabel: "中等強度", durationTag: "30–50 分鐘", emoji: "🏸", accent: "#059669", poseType: "arms", summary: "與同學朋友來回對打，結合手眼協調與社交。", excludesWhen: ["knee_ankle", "no_jump", "upper_limb", "back_waist", "indoor_only", "no_equipment"], tags: ["同儕互動", "提升專注"], steps: ["先暖身手腕與肩膀。", "以多拍合作為目標。", "左右移動重心微低。"], safety: "手腕或肩膀有傷者請避免。", videoQuery: "羽毛球 基礎步法 揮拍姿勢 教學" },
-            { id: "basketball_shooting", name: "籃球定點投籃與半場運球", category: "同儕互動球類", intensityLabel: "中～高強度", durationTag: "30–45 分鐘", emoji: "🏀", accent: "#e11d48", poseType: "arms", summary: "戶外投籃與運球，透過進球成就感釋放壓力。", excludesWhen: ["knee_ankle", "no_jump", "asthma_breath", "upper_limb", "indoor_only", "no_equipment"], tags: ["戶外陽光", "進球成就感"], steps: ["定點投籃暖身。", "雙膝微蹲緩衝落地。", "避免激烈碰撞。"], safety: "注意腳踝保護與補水。", videoQuery: "籃球 基礎投籃姿勢 運球練習 教學" },
-            { id: "jump_rope", name: "跳繩／無繩跳繩間歇", category: "高效心肺有氧", intensityLabel: "中高強度", durationTag: "15–25 分鐘", emoji: "🪢", accent: "#f59e0b", poseType: "legs", summary: "短時間高效心肺有氧，亦可使用無繩重力跳繩。", excludesWhen: ["knee_ankle", "no_jump", "asthma_breath", "back_waist", "upper_limb", "no_equipment"], tags: ["15分鐘高效", "無繩室內可"], steps: ["手腕畫小圈搖繩。", "前腳掌輕彈離地。", "採間歇分段進行。"], safety: "骨骺炎或氣喘者請勿選擇。", videoQuery: "正確跳繩姿勢 不傷膝蓋 教學" },
-            { id: "jumping_jacks_high_knees", name: "開合跳與原地高抬腿循環", category: "徒手居家有氧", intensityLabel: "中高強度", durationTag: "15–25 分鐘", emoji: "🤸", accent: "#e11d48", poseType: "arms", summary: "免器材全身心肺循環，快速喚醒昏沉腦袋。", excludesWhen: ["knee_ankle", "no_jump", "asthma_breath", "back_waist"], tags: ["免器材", "快速提神"], steps: ["落地膝蓋微彎。", "核心收緊抬膝。", "30 秒運動、15 秒休息。"], safety: "不能跳躍請改低衝擊踏步。", videoQuery: "居家有氧 開合跳 高抬腿 教學" },
-            { id: "elliptical_trainer", name: "橢圓機／滑步機有氧訓練", category: "器材低衝擊", intensityLabel: "中等強度", durationTag: "30–40 分鐘", emoji: "🎿", accent: "#059669", poseType: "legs", summary: "雙腳貼合踏板滑行、零離地撞擊。", excludesWhen: ["no_equipment", "knee_ankle", "upper_limb"], tags: ["零撞擊護膝", "上下肢同步"], steps: ["全腳掌貼合踏板。", "輕握扶手。", "可正反向交替。"], safety: "下機前等踏板完全停止。", videoQuery: "健身房 橢圓機 正確使用姿勢 教學" },
-            { id: "rowing_machine", name: "划船機坐姿全身有氧", category: "器材低衝擊", intensityLabel: "中～高可調", durationTag: "20–35 分鐘", emoji: "🚣", accent: "#059669", poseType: "arms", summary: "坐姿全身有氧，無下肢落地衝擊。", excludesWhen: ["no_equipment", "back_waist", "upper_limb", "knee_ankle"], tags: ["坐姿無衝擊", "全身肌群"], steps: ["蹬腿→後傾→拉槳。", "背部保持挺直。", "阻力設定 3–5 檔。"], safety: "腰背痠痛者請避免。", videoQuery: "划船機 正確姿勢 發力順序 教學" },
-            { id: "cardio_boxing", name: "拳擊有氧／空氣出拳訓練", category: "紓壓上肢有氧", intensityLabel: "中等強度", durationTag: "20–30 分鐘", emoji: "🥊", accent: "#e11d48", poseType: "arms", summary: "組合直拳、勾拳與閃躲，釋放煩躁壓力。", excludesWhen: ["upper_limb", "back_waist", "asthma_breath"], tags: ["情緒宣洩", "徒手零器材"], steps: ["雙手護臉頰。", "出拳配合吐氣。", "打 1 分鐘休息 20 秒。"], safety: "手腕肩頸有傷請避免。", videoQuery: "居家拳擊有氧 燃脂紓壓 教學" },
             { id: "seated_upper_cardio", name: "坐姿上肢有氧操／椅子有氧", category: "下肢受傷專用", intensityLabel: "低～中強度", durationTag: "20–30 分鐘", emoji: "🪑", accent: "#059669", poseType: "arms", summary: "專為膝蓋痛、腳踝扭傷設計的坐姿律動。", excludesWhen: ["upper_limb"], tags: ["膝踝受傷可做", "零跳躍"], steps: ["坐滿椅子前 2/3。", "雙臂推舉與開合。", "配合深呼吸。"], safety: "確認椅子穩固不滑動。", videoQuery: "坐姿有氧運動 椅子有氧 教學" },
-            { id: "step_aerobics", name: "階梯踏步有氧", category: "居家小空間有氧", intensityLabel: "中等強度", durationTag: "25–35 分鐘", emoji: "🪜", accent: "#f59e0b", poseType: "legs", summary: "利用穩固矮踏板上下交替踏步。", excludesWhen: ["knee_ankle", "no_jump"], tags: ["小空間可做", "節奏感強"], steps: ["全腳掌踩踏板中央。", "每 2 分鐘換邊。", "雙臂自然擺動。"], safety: "膝蓋不適者請勿選擇。", videoQuery: "階梯有氧 居家燃脂 教學" },
-            { id: "inline_skating_scooter", name: "直排輪／滑板車平地滑行", category: "戶外趣味有氧", intensityLabel: "中等強度", durationTag: "30–45 分鐘", emoji: "🛼", accent: "#e11d48", poseType: "legs", summary: "平坦廣場迎風滑行，轉移負面思考。", excludesWhen: ["knee_ankle", "indoor_only", "no_equipment", "back_waist"], tags: ["迎風紓壓", "平衡訓練"], steps: ["戴好護具。", "膝蓋微蹲重心略前。", "先練安全煞車。"], safety: "初學者建議有人陪同。", videoQuery: "直排輪 基礎滑行 煞車 教學" },
-            { id: "flow_yoga_stretch", name: "流動瑜珈與動態伸展有氧", category: "低衝擊身心調節", intensityLabel: "低強度有氧", durationTag: "25–40 分鐘", emoji: "🧘", accent: "#059669", poseType: "arms", summary: "呼吸與伸展串聯，舒緩焦慮與助眠。", excludesWhen: ["knee_ankle"], tags: ["安撫自律神經", "氣喘友善"], steps: ["鼻吸嘴吐深長呼吸。", "貓牛式與下犬式交替。", "溫和拉伸即可。"], safety: "跪地不適可墊毛巾。", videoQuery: "初學者 流動瑜珈 舒緩焦慮 教學" },
-            { id: "hiking_campus_stairs", name: "郊山步道健行／綠蔭階梯", category: "自然景觀有氧", intensityLabel: "中等強度", durationTag: "40–60 分鐘", emoji: "⛰️", accent: "#059669", poseType: "legs", summary: "走進自然步道或綠蔭坡道，降低壓力荷爾蒙。", excludesWhen: ["knee_ankle", "indoor_only", "asthma_breath"], tags: ["綠色療癒", "假日放鬆"], steps: ["上坡縮小步伐。", "下坡放慢、膝微彎。", "適時補水與望遠。"], safety: "膝蓋不適改平地健走。", videoQuery: "登山健行 正確上下坡 護膝 教學" },
-            { id: "taichi_baduanjin", name: "太極有氧／八段錦流暢操", category: "溫和身心有氧", intensityLabel: "低強度有氧", durationTag: "20–30 分鐘", emoji: "☯️", accent: "#059669", poseType: "arms", summary: "圓融緩慢、穩定重心，調節焦慮與專注力。", excludesWhen: ["knee_ankle"], tags: ["極度溫和", "房間可練"], steps: ["雙腳與肩同寬。", "跟隨口令緩慢伸展。", "保持均勻呼吸。"], safety: "膝蓋不適可調高站姿。", videoQuery: "八段錦 完整口令版 教學" },
-            { id: "pilates_core_flow", name: "皮拉提斯核心律動有氧", category: "低衝擊身心調節", intensityLabel: "低～中強度", durationTag: "20–30 分鐘", emoji: "🪶", accent: "#059669", poseType: "arms", summary: "結合呼吸與核心穩定，改善久坐姿勢。", excludesWhen: ["back_waist"], tags: ["改善久坐", "護關節"], steps: ["側向擴張呼吸。", "緩慢控制節奏。", "全程不憋氣。"], safety: "急性腰痛暫停捲腹。", videoQuery: "初學者 皮拉提斯 核心有氧 教學" },
-            { id: "resistance_band_cardio", name: "彈力帶全身律動操", category: "器材低衝擊", intensityLabel: "低～中強度", durationTag: "15–25 分鐘", emoji: "🎗️", accent: "#f59e0b", poseType: "arms", summary: "輕量彈力帶划船與擴胸，低門檻好上手。", excludesWhen: ["no_equipment", "upper_limb"], tags: ["可坐可站", "肌耐力"], steps: ["保持手腕平直。", "拉開吐氣、回放吸氣。", "每組 12–15 下。"], safety: "使用前檢查彈力帶裂痕。", videoQuery: "彈力帶 全身運動 居家燃脂 教學" },
-            { id: "breathing_walk_snack", name: "微運動散步（每次 10 分鐘）", category: "低衝擊有氧", intensityLabel: "極低強度", durationTag: "10–15 分鐘", emoji: "🍃", accent: "#059669", poseType: "legs", summary: "一天分 2–3 次、每次 10 分鐘輕鬆走動。", excludesWhen: ["knee_ankle", "indoor_only"], tags: ["零壓力微習慣", "疲倦期適用"], steps: ["設定 10 分鐘計時。", "4 秒吸氣、6 秒吐氣。", "結束後回來打卡。"], safety: "頭暈或疼痛改坐姿呼吸。", videoQuery: "10分鐘 紓壓散步 正念走路 教學" },
-            { id: "wall_sit_cardio", name: "靠牆靜蹲與微律動循環", category: "肌耐力／低衝擊", intensityLabel: "低～中強度", durationTag: "15–25 分鐘", emoji: "🧱", accent: "#059669", poseType: "legs", summary: "背貼牆壁微蹲結合手臂上舉，強化股四頭肌且不傷膝蓋。", excludesWhen: ["knee_ankle"], tags: ["護膝訓練", "室內可做"], steps: ["背部貼緊牆面、雙腳與肩同寬。", "微蹲約 30–45 秒後站起休息。", "配合深呼吸、避免憋氣。"], safety: "膝蓋前方若出現刺痛請立即停止。", videoQuery: "靠牆靜蹲 正確姿勢 護膝 教學" },
-            { id: "nordic_walk", name: "北歐式健走／手杖快走", category: "低衝擊有氧", intensityLabel: "中等強度", durationTag: "30–45 分鐘", emoji: "🦯", accent: "#059669", poseType: "arms", summary: "透過雙杖推進帶動上半身肌群，分攤下肢關節壓力。", excludesWhen: ["knee_ankle", "indoor_only", "no_equipment"], tags: ["分攤關節", "全身燃脂"], steps: ["手杖斜向撐地並向後推。", "步幅自然、核心微收。", "保持肩頸放鬆。"], safety: "選擇防滑橡膠腳墊於柏油路使用。", videoQuery: "北歐式健走 正確姿勢 教學" },
-            { id: "zumba_light", name: "輕量尊巴／拉丁暖身舞", category: "居家趣味有氧", intensityLabel: "中等強度", durationTag: "25–35 分鐘", emoji: "🎶", accent: "#e11d48", poseType: "arms", summary: "以明快拉丁節奏帶動踏步與轉腰，快速提振情緒。", excludesWhen: ["knee_ankle", "no_jump"], tags: ["高樂趣", "紓壓提神"], steps: ["先以側踏步熟悉節奏。", "轉體幅度以舒適為限。", "每 5 分鐘補水一次。"], safety: "地板勿過滑，穿著抓地力佳的鞋。", videoQuery: "初學者 輕量尊巴 有氧舞蹈 教學" },
-            { id: "badminton_footwork", name: "羽球單人步法與揮空拍", category: "同儕互動球類", intensityLabel: "中等強度", durationTag: "20–30 分鐘", emoji: "🪶", accent: "#f59e0b", poseType: "legs", summary: "免球伴也能在走廊或操場練習前後米字步與敏捷度。", excludesWhen: ["knee_ankle", "no_jump", "upper_limb", "indoor_only"], tags: ["敏捷訓練", "單人可練"], steps: ["以中心點向前後左右墊步。", "落地前腳掌緩衝。", "搭配正反手揮拍。"], safety: "注意腳踝扭傷防護。", videoQuery: "羽球 米字步 單人訓練 教學" },
-            { id: "table_tennis_rally", name: "桌球多球／發球機對練", category: "同儕互動球類", intensityLabel: "低～中強度", durationTag: "30–45 分鐘", emoji: "🏓", accent: "#059669", poseType: "arms", summary: "室內不受天氣影響，訓練反應速度與專注力。", excludesWhen: ["upper_limb", "no_equipment", "indoor_only"], tags: ["室內全天候", "專注力"], steps: ["膝蓋微彎、重心放低。", "擊球前先完成引拍。", "保持呼吸節奏。"], safety: "手腕痠痛請縮短單次練習時間。", videoQuery: "桌球 正手攻球 基礎教學" },
-            { id: "shadow_kickboxing", name: "踢拳擊組合有氧（低踢腿）", category: "紓壓上肢有氧", intensityLabel: "中高強度", durationTag: "20–30 分鐘", emoji: "🦵", accent: "#e11d48", poseType: "legs", summary: "結合出拳與低位前踢，有效釋放累積的學業壓力。", excludesWhen: ["knee_ankle", "upper_limb", "back_waist"], tags: ["高燃脂", "釋放壓力"], steps: ["支撐腳微轉、核心收緊。", "出腿高度以髖部以下為主。", "收腿後回到防守架勢。"], safety: "避免過度高踢造成拉傷。", videoQuery: "居家 踢拳擊 有氧 教學" },
             { id: "mobility_flow_walk", name: "關節喚醒與慢走交替", category: "低衝擊身心調節", intensityLabel: "極低強度", durationTag: "15–25 分鐘", emoji: "🌱", accent: "#059669", poseType: "arms", summary: "適合考試週或疲倦日，以溫和伸展搭配慢走重啟狀態。", excludesWhen: ["knee_ankle", "indoor_only"], tags: ["考前友善", "零負擔"], steps: ["慢走 3 分鐘後停下伸展胸口。", "轉動髖關節與肩胛。", "重複 4–5 個循環。"], safety: "拉伸至微緊即可，切勿彈震。", videoQuery: "關節伸展 慢走 放鬆 教學" },
             { id: "core_breathing_chair", name: "坐姿核心呼吸與肩頸釋壓", category: "下肢受傷專用", intensityLabel: "極低強度", durationTag: "15–20 分鐘", emoji: "💺", accent: "#0284c7", poseType: "arms", summary: "久坐或下肢固定期也能做的呼吸律動，安定情緒。", excludesWhen: ["back_waist"], tags: ["久坐救星", "安撫焦慮"], steps: ["雙腳平貼地面、坐骨穩固。", "吸氣擴張肋骨、吐氣收腹。", "交替進行聳肩與下沉。"], safety: "若感到頭暈請恢復自然呼吸。", videoQuery: "坐姿 呼吸 放鬆 肩頸 教學" },
-            { id: "campus_jog_walk", name: "跑走交替間歇（Run-Walk）", category: "居家／心肺有氧", intensityLabel: "中等強度", durationTag: "25–40 分鐘", emoji: "⏱️", accent: "#f59e0b", poseType: "legs", summary: "慢跑 2 分鐘搭配快走 1 分鐘，降低新手喘不過氣的挫折。", excludesWhen: ["knee_ankle", "no_jump", "asthma_breath", "indoor_only"], tags: ["新手友善", "循序漸進"], steps: ["前 5 分鐘快走熱身。", "慢跑與快走按比例交替。", "最後 5 分鐘慢走收操。"], safety: "出現胸悶或過度喘息請改全程快走。", videoQuery: "跑走交替 初學者 跑步教學" },
-            { id: "beach_or_grass_walk", name: "草地／操場赤腳或厚底漫步", category: "自然景觀有氧", intensityLabel: "低強度有氧", durationTag: "25–40 分鐘", emoji: "🌾", accent: "#059669", poseType: "legs", summary: "親近草地與陽光，提升副交感神經活性與睡眠品質。", excludesWhen: ["knee_ankle", "indoor_only"], tags: ["親近自然", "助眠放鬆"], steps: ["先確認草地平整無異物。", "放慢步伐感受腳底回饋。", "搭配 4 秒吸氣、6 秒吐氣。"], safety: "若有開放性傷口或過敏請穿鞋。", videoQuery: "自然療癒 散步 接地氣 教學" },
-            { id: "mini_trampoline_bounce", name: "彈力墊輕彈律動（免跳離地）", category: "居家小空間有氧", intensityLabel: "低～中強度", durationTag: "15–25 分鐘", emoji: "🟢", accent: "#059669", poseType: "legs", summary: "利用彈力墊吸收衝擊，做輕柔上下彈動與擺臂。", excludesWhen: ["no_equipment", "knee_ankle", "back_waist"], tags: ["緩衝護膝", "室內有氧"], steps: ["雙腳微開站穩彈力墊中央。", "膝蓋微彎隨墊面起伏。", "雙臂配合節奏畫圓。"], safety: "保持平衡，初次使用可扶牆。", videoQuery: "彈力床 居家有氧 運動 教學" }
+            { id: "beach_or_grass_walk", name: "草地／操場厚底漫步", category: "自然景觀有氧", intensityLabel: "低強度有氧", durationTag: "25–40 分鐘", emoji: "🌾", accent: "#059669", poseType: "legs", summary: "親近草地與陽光，提升副交感神經活性與睡眠品質。", excludesWhen: ["knee_ankle", "indoor_only"], tags: ["親近自然", "助眠放鬆"], steps: ["先確認草地平整無異物。", "放慢步伐感受腳底回饋。", "搭配 4 秒吸氣、6 秒吐氣。"], safety: "若有開放性傷口或過敏請穿鞋。", videoQuery: "自然療癒 散步 接地氣 教學" }
         ];
 
         let appState = {
@@ -838,192 +765,102 @@
             savedRecord: null
         };
 
-        // Coach Timer State & Chinese Voice Guidance (Full-session countdown)
-        let coachInterval = null;
-        let coachStageIdx = 0;
-        let coachSessionMinutes = 30;
-        let coachTotalSecondsLeft = 30 * 60;
-        let coachStageEndRemaining = 25 * 60;
-        let coachRunning = false;
-        let coachVoiceEnabled = true;
-        let activeDemoExercise = null;
-        let COACH_STAGES = [];
+        let coachInterval = null, coachStageIdx = 0, coachSessionMinutes = 30, coachTotalSecondsLeft = 1800, coachRunning = false, coachVoiceEnabled = true, activeDemoExercise = null, COACH_STAGES = [];
+        let latestReferralText = '';
 
         function parseRecommendedMinutes(durationTag) {
-            const matches = String(durationTag || '').match(/\d+/g);
-            if (!matches || matches.length === 0) return 30;
-            const nums = matches.map(Number).filter(n => n >= 10 && n <= 90);
-            if (nums.length === 0) return 30;
-            return nums[nums.length - 1];
+            const m = String(durationTag || '').match(/\d+/g);
+            if (!m) return 30;
+            const nums = m.map(Number).filter(n => n >= 10 && n <= 90);
+            return nums.length ? nums[nums.length - 1] : 30;
         }
-
-        function buildSessionStages(totalMinutes) {
-            const totalSec = totalMinutes * 60;
-            const warmupSec = Math.min(5 * 60, Math.max(60, Math.round(totalSec * 0.15)));
-            const cooldownSec = Math.min(5 * 60, Math.max(60, Math.round(totalSec * 0.15)));
-            const mainSec = Math.max(60, totalSec - warmupSec - cooldownSec);
-            const wMin = Math.round(warmupSec / 60);
-            const mMin = Math.round(mainSec / 60);
-            const cMin = Math.round(cooldownSec / 60);
+        function buildSessionStages(mins) {
+            const total = mins * 60;
+            const w = Math.min(300, Math.max(60, Math.round(total * 0.15)));
+            const c = Math.min(300, Math.max(60, Math.round(total * 0.15)));
+            const main = Math.max(60, total - w - c);
             return [
-                {
-                    title: `第 1 階段：動態暖身（約 ${wMin} 分鐘）`,
-                    cue: "肩頸轉動、腳踝繞圈與深呼吸，喚醒肌肉與關節。",
-                    durationSec: warmupSec,
-                    endRemainingSec: totalSec - warmupSec,
-                    pct: 33,
-                    voicePrefix: "第一階段，動態暖身。"
-                },
-                {
-                    title: `第 2 階段：核心有氧執行（約 ${mMin} 分鐘）`,
-                    cue: "保持自然呼吸與微笑步頻，穩定維持目標節奏。",
-                    durationSec: mainSec,
-                    endRemainingSec: cooldownSec,
-                    pct: 66,
-                    voicePrefix: "第二階段，正式開始運動。"
-                },
-                {
-                    title: `第 3 階段：緩和收操（約 ${cMin} 分鐘）`,
-                    cue: "放慢速度、伸展大腿與背部，讓心跳平穩下降。",
-                    durationSec: cooldownSec,
-                    endRemainingSec: 0,
-                    pct: 100,
-                    voicePrefix: "第三階段，緩和收操。"
-                }
+                { title: `第 1 階段：動態暖身（約 ${Math.round(w/60)} 分鐘）`, cue: "肩頸轉動、腳踝繞圈與深呼吸。", endRemainingSec: total - w, voicePrefix: "第一階段，動態暖身。" },
+                { title: `第 2 階段：核心有氧執行（約 ${Math.round(main/60)} 分鐘）`, cue: "保持自然呼吸與微笑步頻。", endRemainingSec: c, voicePrefix: "第二階段，正式開始運動。" },
+                { title: `第 3 階段：緩和收操（約 ${Math.round(c/60)} 分鐘）`, cue: "放慢速度、伸展並補充水分。", endRemainingSec: 0, voicePrefix: "第三階段，緩和收操。" }
             ];
         }
-
         function syncDurationButtons() {
             [15, 30, 45].forEach(m => {
-                const btn = document.getElementById(`dur-btn-${m}`);
-                if (!btn) return;
-                btn.className = m === coachSessionMinutes
-                    ? 'px-2.5 py-1 rounded-lg font-black bg-honey-400 text-cocoa-900 cursor-pointer'
-                    : 'px-2.5 py-1 rounded-lg font-black bg-white/15 hover:bg-white/25 cursor-pointer';
+                const b = document.getElementById(`dur-btn-${m}`);
+                if (b) b.className = m === coachSessionMinutes ? 'px-2.5 py-1 rounded-lg font-black bg-honey-400 text-cocoa-900 cursor-pointer' : 'px-2.5 py-1 rounded-lg font-black bg-white/15 hover:bg-white/25 cursor-pointer';
             });
             const inp = document.getElementById('coach-custom-minutes');
             if (inp) inp.value = coachSessionMinutes;
         }
-
         function setCoachSessionMinutes(mins) {
-            stopCoachTimer();
-            stopCoachSpeech();
-            coachSessionMinutes = mins;
-            COACH_STAGES = buildSessionStages(mins);
-            coachStageIdx = 0;
-            coachTotalSecondsLeft = mins * 60;
-            syncDurationButtons();
-            updateCoachUI();
-            showToast(`已設定全程跟練計時為 ${mins} 分鐘`);
+            stopCoachTimer(); stopCoachSpeech();
+            coachSessionMinutes = Math.max(5, Math.min(120, Number(mins) || 30));
+            COACH_STAGES = buildSessionStages(coachSessionMinutes);
+            coachStageIdx = 0; coachTotalSecondsLeft = coachSessionMinutes * 60;
+            syncDurationButtons(); updateCoachUI();
         }
-
-        function stopCoachSpeech() {
-            try {
-                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-            } catch (e) {}
-        }
-
+        function stopCoachSpeech() { try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {} }
         function buildChineseCoachNarration() {
             const ex = activeDemoExercise || aerobicExercisesDB[0];
             const st = COACH_STAGES[coachStageIdx];
-            const stepsText = (ex.steps || []).join('；');
-            if (coachStageIdx === 0) {
-                return `${st.voicePrefix}現在進行「${ex.name}」。${st.cue} 動作要領是：${stepsText}。`;
-            }
-            if (coachStageIdx === 1) {
-                return `${st.voicePrefix}請持續進行「${ex.name}」。${st.cue} 重點提醒：${ex.steps[0] || ''}。安全注意：${ex.safety || ''}。`;
-            }
-            return `${st.voicePrefix}「${ex.name}」即將完成。${st.cue} 記得補充水分並放鬆身體。`;
+            return `${st.voicePrefix}現在進行「${ex.name}」。${st.cue} 重點：${(ex.steps||[]).join('；')}。`;
         }
-
         function speakCurrentCoachStage(force = false) {
             const text = buildChineseCoachNarration();
-            const voiceEl = document.getElementById('coach-voice-text');
-            if (voiceEl) voiceEl.textContent = text;
+            const el = document.getElementById('coach-voice-text');
+            if (el) el.textContent = text;
             if (!force && !coachVoiceEnabled) return;
             try {
-                if (!('speechSynthesis' in window)) {
-                    if (force) showToast('此瀏覽器不支援語音合成，已顯示中文動作說明。');
-                    return;
-                }
+                if (!('speechSynthesis' in window)) return;
                 window.speechSynthesis.cancel();
-                const utter = new SpeechSynthesisUtterance(text);
-                utter.lang = 'zh-TW';
-                utter.rate = 0.98;
-                utter.pitch = 1.02;
-                const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-                const zhVoice = voices.find(v => /zh[-_](TW|HK|CN)/i.test(v.lang) || /chinese|taiwan|mandarin/i.test(v.name));
-                if (zhVoice) utter.voice = zhVoice;
-                window.speechSynthesis.speak(utter);
+                const u = new SpeechSynthesisUtterance(text); u.lang = 'zh-TW';
+                window.speechSynthesis.speak(u);
             } catch (e) {}
         }
-
         function toggleCoachVoice() {
             coachVoiceEnabled = !coachVoiceEnabled;
-            const btn = document.getElementById('btn-coach-voice');
-            if (btn) {
-                btn.innerHTML = coachVoiceEnabled
-                    ? '<i class="fa-solid fa-volume-high"></i><span>語音播報：開</span>'
-                    : '<i class="fa-solid fa-volume-xmark"></i><span>語音播報：關</span>';
-            }
-            if (coachVoiceEnabled) {
-                speakCurrentCoachStage(true);
-                showToast('已開啟中文語音動作播報');
-            } else {
-                stopCoachSpeech();
-                showToast('已關閉語音播報');
-            }
+            document.getElementById('btn-coach-voice').innerHTML = coachVoiceEnabled ? '<i class="fa-solid fa-volume-high"></i><span>語音播報：開</span>' : '<i class="fa-solid fa-volume-xmark"></i><span>語音播報：關</span>';
+            if (coachVoiceEnabled) speakCurrentCoachStage(true); else stopCoachSpeech();
         }
 
         function loadSavedState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY_MAIN);
                 if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (parsed && typeof parsed === 'object') {
-                        appState.savedRecord = parsed;
-                        if (Array.isArray(parsed.excludedRestrictions)) appState.excludedRestrictions = parsed.excludedRestrictions;
+                    const p = JSON.parse(raw);
+                    if (p && typeof p === 'object') {
+                        appState.savedRecord = p;
+                        if (Array.isArray(p.excludedRestrictions)) appState.excludedRestrictions = p.excludedRestrictions;
                     }
                 }
             } catch (e) {}
         }
-
-        function saveRecordToStorage(rec) {
-            appState.savedRecord = rec;
-            try { localStorage.setItem(STORAGE_KEY_MAIN, JSON.stringify(rec)); } catch (e) {}
-        }
-
-        function getTotalExerciseCount(rec) {
-            if (!rec) return 0;
-            const slotCount = Array.isArray(rec.checkins) ? rec.checkins.filter(Boolean).length : 0;
-            const logCount = Array.isArray(rec.exerciseLogs) ? rec.exerciseLogs.length : 0;
-            return Math.max(slotCount, logCount);
-        }
+        function saveRecordToStorage(rec) { appState.savedRecord = rec; try { localStorage.setItem(STORAGE_KEY_MAIN, JSON.stringify(rec)); } catch (e) {} }
+        function getTotalExerciseCount(rec) { return rec ? Math.max((rec.checkins||[]).filter(Boolean).length, (rec.exerciseLogs||[]).length) : 0; }
 
         let toastTimer = null;
         function showToast(msg, icon = 'fa-circle-info text-honey-400') {
             const t = document.getElementById('toast');
             document.getElementById('toast-message').textContent = msg;
             document.getElementById('toast-icon').className = `fa-solid ${icon} text-xl`;
-            t.classList.remove('translate-y-[-100px]', 'opacity-0');
-            t.classList.add('translate-y-0', 'opacity-100');
+            t.classList.remove('translate-y-[-100px]', 'opacity-0'); t.classList.add('translate-y-0', 'opacity-100');
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => { t.classList.remove('translate-y-0', 'opacity-100'); t.classList.add('translate-y-[-100px]', 'opacity-0'); }, 2800);
         }
-
-        function formatDateSlash(d) { return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`; }
-        function addDaysToDate(s, days) { const p = s.split('/'); const dt = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); dt.setDate(dt.getDate() + days); return formatDateSlash(dt); }
-        function getDaysBetween(a, b) { const p1 = a.split('/'), p2 = b.split('/'); return Math.max(0, Math.round((new Date(p2[0], p2[1] - 1, p2[2]) - new Date(p1[0], p1[1] - 1, p1[2])) / 86400000)); }
+        function formatDateSlash(d) { return `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`; }
+        function addDaysToDate(s, days) { const p = s.split('/'); const dt = new Date(Number(p[0]), Number(p[1])-1, Number(p[2])); dt.setDate(dt.getDate()+days); return formatDateSlash(dt); }
+        function getDaysBetween(a, b) { const p1 = a.split('/'), p2 = b.split('/'); return Math.max(0, Math.round((new Date(p2[0],p2[1]-1,p2[2])-new Date(p1[0],p1[1]-1,p1[2]))/86400000)); }
 
         function getBdiSeverityInfo(score) {
             if (score <= 13) return { label: "正常範圍 (0–13分)", title: "情緒穩定・正常範圍", badgeBg: "bg-sage-600", directive: "核心建議：保持現在的日常生活活動", desc: "目前情緒位於正常範圍，請維持規律作息與日常活動。" };
             if (score <= 19) return { label: "輕度憂鬱情緒 (14–19分)", title: "輕度低落・適合 8 週運動處方", badgeBg: "bg-honey-500", directive: "核心建議：啟動 8 週規律有氧運動處方並打卡", desc: "每週規律有氧運動持續 8 週有助改善青少年情緒。" };
-            if (score <= 28) return { label: "中度憂鬱症狀 (20–28分)", title: "中度困擾・運動輔助＋專業輔導", badgeBg: "bg-berry-500", directive: "核心建議：進行專業輔導轉介並搭配溫和運動", desc: "建議聯繫學校輔導室或身心科進行評估。" };
-            return { label: "重度憂鬱症狀 (29–63分)", title: "重度負荷・請立即尋求專業協助", badgeBg: "bg-berry-600", directive: "核心建議：優先醫療與心理輔導轉介", desc: "請立即與家長、輔導教師或身心科醫師聯繫。" };
+            if (score <= 28) return { label: "中度憂鬱症狀 (20–28分)", title: "中度困擾・建議轉介輔導＋溫和運動", badgeBg: "bg-berry-500", directive: "核心建議：啟動專業輔導轉介，並以低～中強度運動作為輔助", desc: "已達中度以上，建議聯繫學校輔導室、心理師或身心科評估，同時保留低負擔運動處方。" };
+            return { label: "重度憂鬱症狀 (29–63分)", title: "重度負荷・優先轉介醫療＋安全運動", badgeBg: "bg-berry-600", directive: "核心建議：優先醫療與心理輔導轉介，運動僅作溫和輔助", desc: "請立即與家長、輔導教師或身心科醫師聯繫；運動以 10 分鐘微運動或休息為主。" };
         }
 
         function showOnlyScreen(id) {
-            ['screen-welcome', 'screen-checkin-hub', 'screen-quiz', 'screen-post-extra', 'screen-result'].forEach(s => document.getElementById(s).classList.toggle('hidden', s !== id));
+            ['screen-welcome','screen-checkin-hub','screen-quiz','screen-post-extra','screen-result'].forEach(s => document.getElementById(s).classList.toggle('hidden', s !== id));
             window.scrollTo({ top: 0, behavior: 'smooth' });
             refreshGlobalStatusUI();
         }
@@ -1035,49 +872,39 @@
             const hint = document.getElementById('welcome-checkin-hint');
             const btnText = document.getElementById('btn-welcome-go-checkin-text');
             if (rec?.pretest) {
-                const count = getTotalExerciseCount(rec);
-                const goal = rec.totalGoal || 24;
+                const count = getTotalExerciseCount(rec), goal = rec.totalGoal || 24;
                 navCounter.textContent = `${count} 次`;
                 banner.classList.remove('hidden');
                 const elapsed = getDaysBetween(rec.pretest.date, formatDateSlash(new Date()));
-                const postDate = addDaysToDate(rec.pretest.date, 56);
                 const sev = getBdiSeverityInfo(rec.pretest.score);
                 document.getElementById('banner-elapsed-text').textContent = `距離前測已過 ${elapsed} 天`;
                 document.getElementById('banner-checkin-badge').textContent = `運動紀錄：${count} 次（目標 ${goal} 次）`;
-                document.getElementById('banner-summary-text').textContent = `前測：${rec.pretest.date}｜${rec.pretest.score} 分（${sev.label}）｜預計後測：${postDate}`;
+                document.getElementById('banner-summary-text').textContent = `前測：${rec.pretest.date}｜${rec.pretest.score} 分（${sev.label}）｜預計後測：${addDaysToDate(rec.pretest.date,56)}`;
                 hint.innerHTML = `已開啟 8 週運動打卡本（累計 <strong>${count} 次</strong>）。`;
                 btnText.textContent = `進入運動打卡區 (${count}次)`;
             } else {
-                navCounter.textContent = '未解鎖';
-                banner.classList.add('hidden');
+                navCounter.textContent = '未解鎖'; banner.classList.add('hidden');
                 hint.textContent = '請先完成「① 前測（初始評估）」，系統將自動為你開啟 8 週專屬運動打卡本。';
                 btnText.textContent = '進入運動打卡區';
             }
         }
 
         function selectTestPhase(phase) {
-            appState.testPhase = phase;
-            const isPre = phase === 'pre';
+            appState.testPhase = phase; const isPre = phase === 'pre';
             document.getElementById('phase-btn-pre').className = `text-left p-4 rounded-2xl border-2 cursor-pointer flex items-start gap-3 ${isPre ? 'border-sage-600 bg-sage-50' : 'border-peach-200 bg-white'}`;
             document.getElementById('phase-btn-post').className = `text-left p-4 rounded-2xl border-2 cursor-pointer flex items-start gap-3 ${!isPre ? 'border-berry-600 bg-berry-50' : 'border-peach-200 bg-white'}`;
             document.getElementById('phase-radio-pre').innerHTML = isPre ? '<i class="fa-solid fa-check text-[10px]"></i>' : '';
             document.getElementById('phase-radio-post').innerHTML = !isPre ? '<i class="fa-solid fa-check text-[10px]"></i>' : '';
-            document.getElementById('phase-radio-pre').className = `w-5 h-5 rounded-full border-2 flex items-center justify-center mt-0.5 ${isPre ? 'border-sage-700 bg-sage-700 text-white' : 'border-cocoa-500 bg-white'}`;
-            document.getElementById('phase-radio-post').className = `w-5 h-5 rounded-full border-2 flex items-center justify-center mt-0.5 ${!isPre ? 'border-berry-600 bg-berry-600 text-white' : 'border-cocoa-500 bg-white'}`;
             document.getElementById('btn-start-text').textContent = isPre ? '開始「前測」自我評估' : '開始「8 週後測」追蹤評估';
             document.getElementById('welcome-phase-pill').textContent = `目前選擇：${isPre ? '前測' : '8 週後測'}`;
         }
 
         function startAssessment() {
-            appState.currentQuestionIndex = 0;
-            appState.answers = new Array(21).fill(null);
+            appState.currentQuestionIndex = 0; appState.answers = new Array(21).fill(null);
             document.getElementById('quiz-phase-badge').textContent = appState.testPhase === 'pre' ? '① 前測階段' : '③ 8 週後測階段';
             document.getElementById('list-submit-btn-text').textContent = appState.testPhase === 'post' ? '完成 21 題，前往心情溫度計' : '送出前測並檢視完成結算頁';
-            showOnlyScreen('screen-quiz');
-            renderCurrentQuestion();
-            renderAllQuestionsList();
+            showOnlyScreen('screen-quiz'); renderCurrentQuestion(); renderAllQuestionsList();
         }
-
         function resetAssessment() { showOnlyScreen('screen-welcome'); }
         function quickSwitchToPostTest() { selectTestPhase('post'); startAssessment(); }
         function switchToPostTestDirectly() { selectTestPhase('post'); startAssessment(); }
@@ -1087,8 +914,7 @@
         function clearSavedPretest() { localStorage.removeItem(STORAGE_KEY_MAIN); appState.savedRecord = null; appState.excludedRestrictions = []; refreshGlobalStatusUI(); showToast('已清除紀錄'); }
 
         function renderCurrentQuestion() {
-            const idx = appState.currentQuestionIndex;
-            const q = questions[idx];
+            const idx = appState.currentQuestionIndex, q = questions[idx];
             const pct = Math.max(5, Math.round(((idx + 1) / 21) * 100));
             document.getElementById('progress-text').textContent = `第 ${idx + 1} / 21 題`;
             document.getElementById('progress-percent').textContent = `${pct}%`;
@@ -1097,25 +923,18 @@
             document.getElementById('q-scene-tag').textContent = q.sceneTag;
             document.getElementById('q-title').textContent = `${q.id}. ${q.title}`;
             document.getElementById('q-scene-caption').textContent = q.sceneCaption;
-            const container = document.getElementById('options-container');
-            container.innerHTML = '';
+            const container = document.getElementById('options-container'); container.innerHTML = '';
             q.options.forEach(opt => {
                 const active = appState.answers[idx] === opt.score;
-                const btn = document.createElement('button');
-                btn.type = 'button';
+                const btn = document.createElement('button'); btn.type = 'button';
                 btn.className = `w-full text-left p-4 rounded-2xl border-2 flex items-center gap-3.5 cursor-pointer ${active ? 'border-sage-600 bg-sage-50 font-black' : 'border-peach-200 bg-white hover:border-berry-400'}`;
                 btn.innerHTML = `<span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-black ${active ? 'bg-sage-600 text-white' : 'bg-butter-100 text-cocoa-900'}">${opt.score}</span><span>${opt.text}</span>`;
-                btn.onclick = () => {
-                    appState.answers[idx] = opt.score;
-                    renderCurrentQuestion();
-                    setTimeout(() => { if (idx < 20) { appState.currentQuestionIndex++; renderCurrentQuestion(); } else handleBdiComplete(); }, 180);
-                };
+                btn.onclick = () => { appState.answers[idx] = opt.score; renderCurrentQuestion(); setTimeout(() => { if (idx < 20) { appState.currentQuestionIndex++; renderCurrentQuestion(); } else handleBdiComplete(); }, 180); };
                 container.appendChild(btn);
             });
             document.getElementById('btn-prev').disabled = idx === 0;
             document.getElementById('btn-next-text').textContent = idx === 20 ? (appState.testPhase === 'post' ? '下一步：心情溫度計' : '送出並看結算頁') : '下一題';
         }
-
         function prevQuestion() { if (appState.currentQuestionIndex > 0) { appState.currentQuestionIndex--; renderCurrentQuestion(); } }
         function nextQuestion() { if (appState.answers[appState.currentQuestionIndex] === null) { showToast('請先作答！'); return; } if (appState.currentQuestionIndex < 20) { appState.currentQuestionIndex++; renderCurrentQuestion(); } else handleBdiComplete(); }
 
@@ -1126,7 +945,6 @@
             document.getElementById('toggle-mode-text').textContent = appState.isListView ? '切換單題模式' : '切換全覽模式';
             if (appState.isListView) renderAllQuestionsList();
         }
-
         function renderAllQuestionsList() {
             document.getElementById('all-questions-list').innerHTML = questions.map((q, idx) => `
                 <div class="kawaii-soft rounded-3xl p-5 space-y-2.5">
@@ -1135,14 +953,12 @@
                 </div>`).join('');
             document.getElementById('list-completed-count').textContent = appState.answers.filter(v => v !== null).length;
         }
-
         function handleBdiComplete() {
             const miss = appState.answers.findIndex(v => v === null);
             if (miss !== -1) { appState.currentQuestionIndex = miss; renderCurrentQuestion(); showToast(`還有第 ${miss + 1} 題未填！`); return; }
             if (appState.testPhase === 'post') { renderPostExtraScreen(); showOnlyScreen('screen-post-extra'); }
             else finalizeAndShowSettlement('pre');
         }
-
         function renderPostExtraScreen() {
             document.getElementById('bsrs-questions-container').innerHTML = bsrsQuestions.map(item => `
                 <div class="p-4 rounded-2xl border-2 ${item.isSupp ? 'bg-berry-50 border-berry-200' : 'bg-white border-peach-200'} space-y-2">
@@ -1157,10 +973,8 @@
                 document.getElementById('stress-reasons-list').innerHTML = stressReasonChoices.map(r => `<label class="flex items-center gap-2 p-2.5 bg-white rounded-xl border text-xs font-bold cursor-pointer"><input type="checkbox" ${appState.exerciseStressReasons.includes(r)?'checked':''} onchange="toggleReason('${r}')"><span>${r}</span></label>`).join('');
             } else rBox.classList.add('hidden');
         }
-
         function toggleReason(r) { const i = appState.exerciseStressReasons.indexOf(r); if (i === -1) appState.exerciseStressReasons.push(r); else appState.exerciseStressReasons.splice(i,1); }
         function backToBdiFromExtra() { showOnlyScreen('screen-quiz'); }
-
         function submitPostExtraAndShowResult() {
             for (const item of bsrsQuestions) if (appState.bsrsAnswers[item.id] === null) { showToast(`請完成 ${item.title}`); return; }
             if (appState.exerciseStressLevel === null) { showToast('請選擇運動壓力程度'); return; }
@@ -1176,19 +990,41 @@
                 const bsrs5 = ['b1','b2','b3','b4','b5'].reduce((a,k)=>a+(appState.bsrsAnswers[k]||0),0);
                 rec.posttest = { date: today, score: totalScore, answers: [...appState.answers], bsrs5Score: bsrs5, bsrsQ6: appState.bsrsAnswers.b6||0, stressLevel: appState.exerciseStressLevel };
             }
-            saveRecordToStorage(rec);
-            renderSettlementView(phase);
-            showOnlyScreen('screen-result');
+            saveRecordToStorage(rec); renderSettlementView(phase); showOnlyScreen('screen-result');
         }
 
         function viewSavedPretestPrescription() {
-            const rec = appState.savedRecord;
-            if (!rec) return;
+            const rec = appState.savedRecord; if (!rec) return;
             const phase = rec.posttest ? 'post' : 'pre';
             const data = phase === 'post' ? rec.posttest : rec.pretest;
             if (data?.answers) appState.answers = [...data.answers];
-            renderSettlementView(phase);
-            showOnlyScreen('screen-result');
+            renderSettlementView(phase); showOnlyScreen('screen-result');
+        }
+
+        function renderReferralCard(cur, isPost) {
+            const card = document.getElementById('referral-resources-card');
+            const q9 = Array.isArray(cur.answers) ? (cur.answers[8] || 0) : 0;
+            const q6 = isPost ? (cur.bsrsQ6 || 0) : 0;
+            const isCrisis = q9 >= 2 || q6 >= 2;
+            const needsReferral = cur.score >= 20 || isCrisis;
+            card.classList.toggle('hidden', !needsReferral);
+            if (!needsReferral) return;
+
+            document.getElementById('referral-crisis-alert').classList.toggle('hidden', !isCrisis);
+            document.getElementById('referral-urgency-badge').textContent = cur.score >= 29 || isCrisis ? '重度／高風險・優先轉介' : '中度以上・建議轉介＋運動輔助';
+
+            const phaseLabel = isPost ? '8 週後測' : '前測';
+            latestReferralText = `[青少年 BDI-II 轉介摘要] 階段：${phaseLabel}｜日期：${cur.date}｜BDI 總分：${cur.score}/63（${getBdiSeverityInfo(cur.score).label}）｜第9題分數：${q9}｜建議：轉介學校輔導室／身心科評估，並搭配低～中強度有氧運動輔助。求助專線：1925 / 1980 / 1995。`;
+            document.getElementById('referral-summary-preview').textContent = latestReferralText;
+        }
+
+        function copyReferralSummary() {
+            if (!latestReferralText) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(latestReferralText).then(() => showToast('已複製轉介摘要', 'fa-check-circle text-honey-400')).catch(() => showToast('請手動選取轉介摘要複製'));
+            } else {
+                showToast('請手動選取轉介摘要複製');
+            }
         }
 
         function renderSettlementView(phase) {
@@ -1196,6 +1032,7 @@
             const cur = (phase === 'post' && rec?.posttest) ? rec.posttest : rec?.pretest;
             if (!cur) return;
             const sev = getBdiSeverityInfo(cur.score);
+            const isPost = phase === 'post' && rec?.posttest;
             document.getElementById('score-num').textContent = cur.score;
             document.getElementById('test-date').textContent = cur.date;
             document.getElementById('score-badge').textContent = sev.label;
@@ -1203,21 +1040,19 @@
             document.getElementById('result-title').textContent = sev.title;
             document.getElementById('action-directive-banner').textContent = sev.directive;
             document.getElementById('result-desc').textContent = sev.desc;
-            document.getElementById('ex-freq').textContent = cur.score <= 13 ? '每週 2–3 次' : '每週 3 次';
-            document.getElementById('ex-duration').textContent = cur.score <= 13 ? '30–45 分鐘' : '45–60 分鐘';
-            document.getElementById('ex-intensity').textContent = '低至中等強度';
+            document.getElementById('ex-freq').textContent = cur.score >= 20 ? '每週 2–3 次（彈性）' : '每週 3 次';
+            document.getElementById('ex-duration').textContent = cur.score >= 20 ? '15–30 分鐘（微運動可）' : '30–45 分鐘';
+            document.getElementById('ex-intensity').textContent = cur.score >= 20 ? '低～中強度（輔助）' : '低至中等強度';
             document.getElementById('ex-period').textContent = '8 週（共 24 次）';
-            const isPost = phase === 'post' && rec?.posttest;
-            const pill = document.getElementById('settlement-phase-pill');
-            if (pill) pill.textContent = isPost ? '8 週後測結算' : '前測結算';
-            const circ = 2 * Math.PI * 48;
-            const ratio = Math.min(1, Math.max(0, cur.score / 63));
+            document.getElementById('settlement-phase-pill').textContent = isPost ? '8 週後測結算' : '前測結算';
+
+            const circ = 2 * Math.PI * 48, ratio = Math.min(1, Math.max(0, cur.score / 63));
             const arc = document.getElementById('score-ring-arc');
-            if (arc) {
-                arc.setAttribute('stroke-dasharray', circ.toFixed(2));
-                arc.setAttribute('stroke-dashoffset', (circ * (1 - ratio)).toFixed(2));
-                arc.setAttribute('stroke', cur.score <= 13 ? '#059669' : cur.score <= 19 ? '#f59e0b' : '#d44a62');
-            }
+            arc.setAttribute('stroke-dasharray', circ.toFixed(2));
+            arc.setAttribute('stroke-dashoffset', (circ * (1 - ratio)).toFixed(2));
+            arc.setAttribute('stroke', cur.score <= 13 ? '#059669' : cur.score <= 19 ? '#f59e0b' : '#d44a62');
+
+            renderReferralCard(cur, isPost);
             renderRadarAndAdvice(rec, isPost);
             renderPrePostComparison(rec);
             renderPostExtraSummary(rec, isPost);
@@ -1227,90 +1062,37 @@
 
         function computeFourRadarMetrics(answers) {
             const arr = Array.isArray(answers) ? answers : new Array(21).fill(1);
-            const avg = idxs => idxs.reduce((s,i)=>s+(arr[i]??1),0) / idxs.length;
-            const clamp100 = v => Math.max(5, Math.min(98, Math.round(100 - (v / 3) * 85)));
-            return {
-                emotion: clamp100(avg([0,3,6,9,16])),
-                rhythm: clamp100(avg([14,15,17,19])),
-                resilience: clamp100(avg([1,2,4,5,7,13])),
-                focus: clamp100(avg([10,11,12,18,20]))
-            };
+            const avg = idxs => idxs.reduce((s,i)=>s+(arr[i]??1),0)/idxs.length;
+            const clamp100 = v => Math.max(5, Math.min(98, Math.round(100 - (v/3)*85)));
+            return { emotion: clamp100(avg([0,3,6,9,16])), rhythm: clamp100(avg([14,15,17,19])), resilience: clamp100(avg([1,2,4,5,7,13])), focus: clamp100(avg([10,11,12,18,20])) };
         }
-
         function renderRadarAndAdvice(rec, isPost) {
             const preM = computeFourRadarMetrics(rec?.pretest?.answers || appState.answers);
             const postM = rec?.posttest ? computeFourRadarMetrics(rec.posttest.answers) : null;
             const curM = isPost && postM ? postM : preM;
-            const axes = [
-                { key: 'emotion', label: '情緒活力', anchor: 'middle' },
-                { key: 'rhythm', label: '生理節奏', anchor: 'end' },
-                { key: 'resilience', label: '心理復原力', anchor: 'middle' },
-                { key: 'focus', label: '專注信念', anchor: 'start' }
-            ];
-            const toPts = m => {
-                const rE = (m.emotion/100)*96, rR = (m.rhythm/100)*96, rRe = (m.resilience/100)*96, rF = (m.focus/100)*96;
-                return `${150},${136-rE} ${150+rR},${136} ${150},${136+rRe} ${150-rF},${136}`;
-            };
-            const legendPost = document.getElementById('radar-post-legend');
-            if (legendPost) legendPost.classList.toggle('hidden', !postM);
-
+            document.getElementById('radar-post-legend').classList.toggle('hidden', !postM);
+            const toPts = m => `${150},${136-(m.emotion/100)*96} ${150+(m.rhythm/100)*96},${136} ${150},${136+(m.resilience/100)*96} ${150-(m.focus/100)*96},${136}`;
             const prePoly = `<polygon points="${toPts(preM)}" fill="rgba(5,150,105,0.22)" stroke="#059669" stroke-width="3"/>`;
             const postPoly = postM ? `<polygon points="${toPts(postM)}" fill="rgba(225,29,72,0.26)" stroke="#be123c" stroke-width="3"/>` : '';
-
-            const labelsHtml = axes.map(a => {
-                const sub = postM ? `前${preM[a.key]}→後${postM[a.key]}` : `基準 ${preM[a.key]}分`;
-                const xPos = a.key === 'rhythm' ? 296 : a.key === 'focus' ? 4 : 150;
-                const yPos = a.key === 'emotion' ? 16 : a.key === 'resilience' ? 258 : 132;
-                return `<text x="${xPos}" y="${yPos}" text-anchor="${a.anchor}" font-size="11" font-weight="900" fill="#3f2a22">${a.label}</text>
-                        <text x="${xPos}" y="${yPos+13}" text-anchor="${a.anchor}" font-size="10" font-weight="800" fill="${postM?'#be123c':'#059669'}">${sub}</text>`;
-            }).join('');
-
-            document.getElementById('radar-svg-container').innerHTML = `
-                <svg viewBox="0 0 300 278" class="w-full h-auto">
-                    <polygon points="150,24 262,136 150,248 38,136" fill="#fffaf5" stroke="#fed7aa" stroke-width="1.5"/>
-                    <polygon points="150,52 234,136 150,220 66,136" fill="none" stroke="#fde68a" stroke-width="1.2"/>
-                    <polygon points="150,80 206,136 150,192 94,136" fill="none" stroke="#fde68a" stroke-width="1.2"/>
-                    <line x1="150" y1="24" x2="150" y2="248" stroke="#f59e0b" stroke-dasharray="3 3" stroke-width="1"/>
-                    <line x1="38" y1="136" x2="262" y2="136" stroke="#f59e0b" stroke-dasharray="3 3" stroke-width="1"/>
-                    ${prePoly}
-                    ${postPoly}
-                    ${labelsHtml}
-                </svg>`;
-
+            document.getElementById('radar-svg-container').innerHTML = `<svg viewBox="0 0 300 278" class="w-full h-auto"><polygon points="150,24 262,136 150,248 38,136" fill="#fffaf5" stroke="#fed7aa" stroke-width="1.5"/>${prePoly}${postPoly}<text x="150" y="16" text-anchor="middle" font-size="11" font-weight="900" fill="#3f2a22">情緒活力</text><text x="296" y="132" text-anchor="end" font-size="11" font-weight="900" fill="#3f2a22">生理節奏</text><text x="150" y="258" text-anchor="middle" font-size="11" font-weight="900" fill="#3f2a22">心理復原力</text><text x="4" y="132" text-anchor="start" font-size="11" font-weight="900" fill="#3f2a22">專注信念</text></svg>`;
             const cards = [
                 { icon: 'fa-person-running text-berry-600', title: '運動處方與活力喚醒', score: curM.emotion, tip: '從低門檻有氧起步，搭配喜歡音樂。' },
                 { icon: 'fa-moon text-berry-600', title: '睡眠與生理節奏調整', score: curM.rhythm, tip: '固定作息，睡前 1 小時遠離藍光。' },
                 { icon: 'fa-brain text-berry-600', title: '認知減壓與自我接納', score: curM.resilience, tip: '每天寫下 1 件完成的小成就。' },
-                { icon: 'fa-users text-sage-700', title: '同儕連結與支持系統', score: curM.focus, tip: '與朋友或輔導老師分享心情。' }
+                { icon: 'fa-users text-sage-700', title: '同儕連結與支持系統', score: curM.focus, tip: '與朋友、輔導老師或醫師分享心情。' }
             ];
-            document.getElementById('radar-advice-grid').innerHTML = cards.map(c => `
-                <div class="bg-white rounded-2xl p-4 border-2 border-peach-200 space-y-1">
-                    <div class="flex items-center justify-between font-black text-sm text-cocoa-900">
-                        <span><i class="fa-solid ${c.icon} mr-1.5"></i>${c.title}</span>
-                        <span class="text-sage-700">${c.score}分</span>
-                    </div>
-                    <p class="text-xs text-cocoa-600 leading-relaxed">${c.tip}</p>
-                </div>`).join('');
-
-            const obs = document.getElementById('radar-personal-observation');
-            if (postM && rec?.pretest) {
-                obs.textContent = `前測 ${rec.pretest.score} 分 → 8 週後測 ${rec.posttest.score} 分；雷達圖已自動疊加前後測對比，建議持續維持安全運動與輔導支持。`;
-            } else {
-                obs.textContent = '已完成基準雷達評估；完成 8 週運動打卡與後測後，此處將自動疊加前後測雷達對比。';
-            }
+            document.getElementById('radar-advice-grid').innerHTML = cards.map(c => `<div class="bg-white rounded-2xl p-4 border-2 border-peach-200 space-y-1"><div class="flex items-center justify-between font-black text-sm text-cocoa-900"><span><i class="fa-solid ${c.icon} mr-1.5"></i>${c.title}</span><span class="text-sage-700">${c.score}分</span></div><p class="text-xs text-cocoa-600">${c.tip}</p></div>`).join('');
+            document.getElementById('radar-personal-observation').textContent = postM && rec?.pretest ? `前測 ${rec.pretest.score} 分 → 8 週後測 ${rec.posttest.score} 分；已疊加對比。` : '已完成基準雷達評估；完成 8 週後測後將自動疊加對比。';
         }
 
         function renderPrePostComparison(rec) {
             const card = document.getElementById('pre-post-comparison-card');
             if (!rec?.pretest || !rec?.posttest) { card.classList.add('hidden'); return; }
             card.classList.remove('hidden');
-            const days = getDaysBetween(rec.pretest.date, rec.posttest.date);
-            const delta = rec.posttest.score - rec.pretest.score;
+            const days = getDaysBetween(rec.pretest.date, rec.posttest.date), delta = rec.posttest.score - rec.pretest.score;
             document.getElementById('compare-days-badge').textContent = `間隔 ${days} 天`;
-            document.getElementById('compare-pre-score').textContent = `${rec.pretest.score} 分`;
-            document.getElementById('compare-pre-date').textContent = rec.pretest.date;
-            document.getElementById('compare-post-score').textContent = `${rec.posttest.score} 分`;
-            document.getElementById('compare-post-date').textContent = rec.posttest.date;
+            document.getElementById('compare-pre-score').textContent = `${rec.pretest.score} 分`; document.getElementById('compare-pre-date').textContent = rec.pretest.date;
+            document.getElementById('compare-post-score').textContent = `${rec.posttest.score} 分`; document.getElementById('compare-post-date').textContent = rec.posttest.date;
             document.getElementById('compare-delta-text').textContent = delta < 0 ? `下降 ${Math.abs(delta)} 分` : delta > 0 ? `上升 ${delta} 分` : '持平';
             document.getElementById('compare-delta-sub').textContent = delta < 0 ? '情緒顯著改善' : delta > 0 ? '建議加強支持' : '維持觀察';
             document.getElementById('compare-summary-line').textContent = `前測 ${rec.pretest.score} 分 → 後測 ${rec.posttest.score} 分。`;
@@ -1319,91 +1101,33 @@
         function renderPostExtraSummary(rec, isPost) {
             const card = document.getElementById('post-extra-summary-card');
             if (!isPost || !rec?.posttest) { card.classList.add('hidden'); return; }
-            card.classList.remove('hidden');
-            const p = rec.posttest;
-            document.getElementById('post-bsrs-score').textContent = p.bsrs5Score ?? 0;
-            document.getElementById('post-bsrs-q6').textContent = p.bsrsQ6 ?? 0;
-            document.getElementById('post-bsrs-badge').textContent = (p.bsrs5Score ?? 0) <= 5 ? '適應良好' : '需多關懷';
+            card.classList.remove('hidden'); const p = rec.posttest;
+            document.getElementById('post-bsrs-score').textContent = p.bsrs5Score ?? 0; document.getElementById('post-bsrs-q6').textContent = p.bsrsQ6 ?? 0;
             const stInfo = exerciseStressLevels[p.stressLevel ?? 0] || exerciseStressLevels[0];
-            document.getElementById('post-stress-badge').textContent = stInfo.badge;
-            document.getElementById('post-stress-title').textContent = p.stressLevel === 0 ? '無明顯壓力、可持續' : '微幅壓力、可順利調適';
-            document.getElementById('post-stress-desc').textContent = '偶爾會覺得要抽空運動或跟上節奏有點小壓力，但整體仍能完成，建議微調時間或選更喜歡的項目。';
-            const reasons = appState.exerciseStressReasons.length ? appState.exerciseStressReasons : ['太累／沒力氣', '時間不夠', '關節／怕喘', '只想待房間'];
-            document.getElementById('post-stress-reasons-pills').innerHTML = reasons.slice(0,4).map(r => `<span class="bg-white text-cocoa-900 border border-honey-400 text-[11px] font-black px-2.5 py-1 rounded-full">${r}</span>`).join('');
-            const altIds = ['flow_yoga_stretch', 'rhythm_dance', 'pilates_core_flow'];
-            const alts = altIds.map(id => aerobicExercisesDB.find(e => e.id === id)).filter(Boolean);
-            document.getElementById('post-alternative-exercises-grid').innerHTML = alts.map(ex => `
-                <div class="bg-white rounded-2xl p-4 border-2 border-peach-200 flex flex-col justify-between space-y-3">
-                    <div class="space-y-1">
-                        <div class="font-black text-sm text-cocoa-900">${ex.emoji} ${ex.name}</div>
-                        <p class="text-xs text-cocoa-600 leading-relaxed">${ex.summary}</p>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="openExerciseDemoModal('${ex.id}')" class="bg-butter-100 hover:bg-butter-200 text-cocoa-900 text-xs font-black py-2 rounded-xl cursor-pointer">看姿勢</button>
-                        <button type="button" onclick="adoptAlternativeExercise('${ex.name}')" class="bg-sage-600 hover:bg-sage-700 text-white text-xs font-black py-2 rounded-xl cursor-pointer">改選此項</button>
-                    </div>
-                </div>`).join('');
+            document.getElementById('post-stress-badge').textContent = stInfo.badge; document.getElementById('post-stress-title').textContent = stInfo.label;
+            document.getElementById('post-stress-desc').textContent = '可依當日狀態微調時長或改選低負擔運動。';
+            const alts = ['flow_yoga_stretch', 'rhythm_dance', 'pilates_core_flow'].map(id => aerobicExercisesDB.find(e => e.id === id)).filter(Boolean);
+            document.getElementById('post-alternative-exercises-grid').innerHTML = alts.map(ex => `<div class="bg-white rounded-2xl p-4 border-2 border-peach-200 flex flex-col justify-between space-y-3"><div><div class="font-black text-sm">${ex.emoji} ${ex.name}</div><p class="text-xs text-cocoa-600 mt-1">${ex.summary}</p></div><div class="grid grid-cols-2 gap-2"><button type="button" onclick="openExerciseDemoModal('${ex.id}')" class="bg-butter-100 text-cocoa-900 text-xs font-black py-2 rounded-xl cursor-pointer">看姿勢</button><button type="button" onclick="adoptAlternativeExercise('${ex.name}')" class="bg-sage-600 text-white text-xs font-black py-2 rounded-xl cursor-pointer">改選此項</button></div></div>`).join('');
         }
-
-        function adoptAlternativeExercise(name) {
-            if (appState.savedRecord) {
-                appState.savedRecord.preferredExercise = name;
-                saveRecordToStorage(appState.savedRecord);
-            }
-            showToast(`已改選替代運動：${name}`);
-        }
+        function adoptAlternativeExercise(name) { if (appState.savedRecord) { appState.savedRecord.preferredExercise = name; saveRecordToStorage(appState.savedRecord); } showToast(`已改選替代運動：${name}`); }
 
         function getReminderStartDateObj() {
-            const timeVal = document.getElementById('reminder-time-input')?.value || '18:30';
-            const [hh, mm] = timeVal.split(':').map(Number);
-            const now = new Date();
-            now.setDate(now.getDate() + 1);
-            now.setHours(isNaN(hh)?18:hh, isNaN(mm)?30:mm, 0, 0);
-            return now;
+            const [hh, mm] = (document.getElementById('reminder-time-input')?.value || '18:30').split(':').map(Number);
+            const now = new Date(); now.setDate(now.getDate() + 1); now.setHours(isNaN(hh)?18:hh, isNaN(mm)?30:mm, 0, 0); return now;
         }
-
-        function toICSUtc(dt) {
-            return dt.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-        }
-
+        function toICSUtc(dt) { return dt.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z'; }
         function downloadMobileCalendarICS() {
-            const start = getReminderStartDateObj();
-            const end = new Date(start.getTime() + 30 * 60000);
+            const start = getReminderStartDateObj(), end = new Date(start.getTime() + 30*60000);
             const exName = appState.savedRecord?.preferredExercise || '戶外快走／健走';
-            const ics = [
-                'BEGIN:VCALENDAR',
-                'VERSION:2.0',
-                'PRODID:-//BDI Youth 8Week Tracker//ZH',
-                'BEGIN:VEVENT',
-                `UID:bdi-8w-exercise-${Date.now()}@tracker`,
-                `DTSTAMP:${toICSUtc(new Date())}`,
-                `DTSTART:${toICSUtc(start)}`,
-                `DTEND:${toICSUtc(end)}`,
-                'RRULE:FREQ=WEEKLY;COUNT=24',
-                `SUMMARY:8週運動打卡提醒：${exName}`,
-                'DESCRIPTION:完成 8 週運動後別忘了回到系統打卡並於第 8 週進行後測。',
-                'END:VEVENT',
-                'END:VCALENDAR'
-            ].join('\r\n');
+            const ics = ['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT',`DTSTAMP:${toICSUtc(new Date())}`,`DTSTART:${toICSUtc(start)}`,`DTEND:${toICSUtc(end)}`,'RRULE:FREQ=WEEKLY;COUNT=24',`SUMMARY:8週運動打卡提醒：${exName}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
             const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'bdi-8week-exercise-reminder.ics';
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            URL.revokeObjectURL(url);
-            showToast('已下載手機行事曆檔案 (.ics)');
+            const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'bdi-8week-exercise-reminder.ics';
+            document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); showToast('已下載手機行事曆 (.ics)');
         }
-
         function openGoogleCalendarReminder() {
-            const start = getReminderStartDateObj();
-            const end = new Date(start.getTime() + 30 * 60000);
+            const start = getReminderStartDateObj(), end = new Date(start.getTime() + 30*60000);
             const exName = appState.savedRecord?.preferredExercise || '戶外快走／健走';
-            const fmt = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-            const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('8週運動打卡提醒：' + exName)}&dates=${fmt(start)}/${fmt(end)}&recur=${encodeURIComponent('RRULE:FREQ=WEEKLY;COUNT=24')}&details=${encodeURIComponent('完成 8 週運動處方並回到系統打卡，滿 8 週進行後測。')}`;
-            window.open(url, '_blank', 'noopener,noreferrer');
+            window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('8週運動打卡提醒：'+exName)}&dates=${toICSUtc(start)}/${toICSUtc(end)}&recur=${encodeURIComponent('RRULE:FREQ=WEEKLY;COUNT=24')}`, '_blank', 'noopener,noreferrer');
         }
 
         function renderExclusionCheckboxes() {
@@ -1414,14 +1138,7 @@
             document.getElementById('btn-clear-exclusions').classList.toggle('hidden', appState.excludedRestrictions.length === 0);
             document.getElementById('exclusion-selected-count').textContent = appState.excludedRestrictions.length;
         }
-
-        function toggleRestriction(id) {
-            const i = appState.excludedRestrictions.indexOf(id);
-            if (i === -1) appState.excludedRestrictions.push(id); else appState.excludedRestrictions.splice(i,1);
-            renderExclusionCheckboxes();
-            renderFilteredExercises();
-        }
-
+        function toggleRestriction(id) { const i = appState.excludedRestrictions.indexOf(id); if (i === -1) appState.excludedRestrictions.push(id); else appState.excludedRestrictions.splice(i,1); renderExclusionCheckboxes(); renderFilteredExercises(); }
         function clearExerciseExclusions() { appState.excludedRestrictions = []; appState.activeCategoryFilter = 'ALL'; renderExclusionCheckboxes(); renderFilteredExercises(); }
 
         function renderFilteredExercises() {
@@ -1432,18 +1149,10 @@
             const list = appState.activeCategoryFilter === 'ALL' ? safe : safe.filter(e => e.category === appState.activeCategoryFilter);
             document.getElementById('ex-type-list').innerHTML = list.map(ex => `
                 <div class="bg-white text-cocoa-900 rounded-2xl p-4 shadow-md space-y-3">
-                    <div class="flex items-center gap-2.5">
-                        <span class="text-2xl">${ex.emoji}</span>
-                        <div>
-                            <div class="text-[10px] font-bold text-sage-700">${ex.category} • ${ex.durationTag}</div>
-                            <h4 class="font-black text-sm">${ex.name}</h4>
-                        </div>
-                    </div>
+                    <div class="flex items-center gap-2.5"><span class="text-2xl">${ex.emoji}</span><div><div class="text-[10px] font-bold text-sage-700">${ex.category} • ${ex.durationTag}</div><h4 class="font-black text-sm">${ex.name}</h4></div></div>
                     <div class="rounded-xl overflow-hidden border border-peach-200">${buildThreeStageSvg(ex.accent, ex.poseType)}</div>
                     <p class="text-xs text-cocoa-700">${ex.summary}</p>
-                    <button type="button" onclick="openExerciseDemoModal('${ex.id}')" class="w-full bg-sage-600 hover:bg-sage-700 text-white text-xs font-black py-2 rounded-xl cursor-pointer">
-                        開啟完整示範圖、跟練計時器與影片
-                    </button>
+                    <button type="button" onclick="openExerciseDemoModal('${ex.id}')" class="w-full bg-sage-600 hover:bg-sage-700 text-white text-xs font-black py-2 rounded-xl cursor-pointer">開啟完整示範圖、跟練計時器與影片</button>
                 </div>`).join('');
         }
 
@@ -1462,143 +1171,78 @@
             document.getElementById('demo-modal-video-link').href = `https://www.youtube.com/results?search_query=${encodeURIComponent(ex.videoQuery)}`;
             document.getElementById('demo-modal-shorts-link').href = `https://www.youtube.com/results?search_query=${encodeURIComponent(ex.videoQuery + ' shorts')}`;
             coachSessionMinutes = parseRecommendedMinutes(ex.durationTag);
-            COACH_STAGES = buildSessionStages(coachSessionMinutes);
-            coachStageIdx = 0;
-            coachTotalSecondsLeft = coachSessionMinutes * 60;
-            syncDurationButtons();
-            switchDemoTab('visual');
-            resetCoachTimer();
+            COACH_STAGES = buildSessionStages(coachSessionMinutes); coachStageIdx = 0; coachTotalSecondsLeft = coachSessionMinutes * 60;
+            syncDurationButtons(); switchDemoTab('visual'); resetCoachTimer();
             document.getElementById('exercise-demo-modal').classList.remove('hidden');
         }
-
         function switchDemoTab(tab) {
             const isVis = tab === 'visual';
             document.getElementById('demo-panel-visual').classList.toggle('hidden', !isVis);
             document.getElementById('demo-panel-coach').classList.toggle('hidden', isVis);
             document.getElementById('tab-demo-visual').className = `px-3.5 py-2 rounded-xl text-xs font-black cursor-pointer flex items-center gap-1.5 ${isVis ? 'bg-sage-600 text-white' : 'bg-butter-100 text-cocoa-900'}`;
             document.getElementById('tab-demo-coach').className = `px-3.5 py-2 rounded-xl text-xs font-black cursor-pointer flex items-center gap-1.5 ${!isVis ? 'bg-sage-600 text-white' : 'bg-butter-100 text-cocoa-900'}`;
-            if (isVis) { stopCoachTimer(); stopCoachSpeech(); }
-            else { updateCoachUI(); speakCurrentCoachStage(false); }
+            if (isVis) { stopCoachTimer(); stopCoachSpeech(); } else { updateCoachUI(); speakCurrentCoachStage(false); }
         }
-
-        function formatMMSS(totalSec) {
-            const safe = Math.max(0, totalSec);
-            const m = String(Math.floor(safe / 60)).padStart(2, '0');
-            const s = String(safe % 60).padStart(2, '0');
-            return `${m}:${s}`;
-        }
-
+        function formatMMSS(sec) { const s = Math.max(0, sec); return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; }
         function updateCoachUI() {
             if (!COACH_STAGES.length) COACH_STAGES = buildSessionStages(coachSessionMinutes);
             const st = COACH_STAGES[coachStageIdx];
             document.getElementById('coach-stage-title').textContent = st.title;
             document.getElementById('coach-stage-cue').textContent = st.cue;
-            const voiceEl = document.getElementById('coach-voice-text');
-            if (voiceEl) voiceEl.textContent = buildChineseCoachNarration();
+            document.getElementById('coach-voice-text').textContent = buildChineseCoachNarration();
             document.getElementById('coach-timer-display').textContent = formatMMSS(coachTotalSecondsLeft);
-            const totalSec = Math.max(1, coachSessionMinutes * 60);
-            const elapsedPct = Math.min(100, Math.max(2, Math.round(((totalSec - coachTotalSecondsLeft) / totalSec) * 100)));
-            document.getElementById('coach-progress-bar').style.width = `${elapsedPct}%`;
-            const remEl = document.getElementById('coach-total-remaining');
-            if (remEl) remEl.textContent = `全程 ${coachSessionMinutes} 分鐘 • 剩餘 ${formatMMSS(coachTotalSecondsLeft)}`;
+            const total = Math.max(1, coachSessionMinutes * 60);
+            document.getElementById('coach-progress-bar').style.width = `${Math.min(100, Math.max(2, Math.round(((total - coachTotalSecondsLeft)/total)*100)))}%`;
+            document.getElementById('coach-total-remaining').textContent = `全程 ${coachSessionMinutes} 分鐘 • 剩餘 ${formatMMSS(coachTotalSecondsLeft)}`;
             document.getElementById('btn-coach-toggle').innerHTML = coachRunning ? '<i class="fa-solid fa-pause"></i><span>暫停跟練</span>' : '<i class="fa-solid fa-play"></i><span>開始跟練</span>';
         }
-
         function toggleCoachTimer() {
             if (coachRunning) { stopCoachTimer(); stopCoachSpeech(); return; }
             if (coachTotalSecondsLeft <= 0) coachTotalSecondsLeft = coachSessionMinutes * 60;
-            coachRunning = true;
-            updateCoachUI();
-            speakCurrentCoachStage(false);
+            coachRunning = true; updateCoachUI(); speakCurrentCoachStage(false);
             coachInterval = setInterval(() => {
                 if (coachTotalSecondsLeft > 0) {
                     coachTotalSecondsLeft--;
                     const st = COACH_STAGES[coachStageIdx];
-                    if (coachStageIdx < COACH_STAGES.length - 1 && coachTotalSecondsLeft <= st.endRemainingSec) {
-                        coachStageIdx++;
-                        updateCoachUI();
-                        speakCurrentCoachStage(false);
-                    } else {
-                        updateCoachUI();
-                    }
-                } else {
-                    stopCoachTimer();
-                    stopCoachSpeech();
-                    showToast('恭喜完成本次全程運動跟練！別忘了去打卡區簽到。', 'fa-award text-honey-400');
-                }
+                    if (coachStageIdx < COACH_STAGES.length - 1 && coachTotalSecondsLeft <= st.endRemainingSec) { coachStageIdx++; updateCoachUI(); speakCurrentCoachStage(false); }
+                    else updateCoachUI();
+                } else { stopCoachTimer(); stopCoachSpeech(); showToast('恭喜完成本次全程運動跟練！', 'fa-award text-honey-400'); }
             }, 1000);
         }
-
         function stopCoachTimer() { coachRunning = false; clearInterval(coachInterval); updateCoachUI(); }
-        function nextCoachStage() {
-            stopCoachTimer();
-            if (coachStageIdx < COACH_STAGES.length - 1) {
-                coachStageIdx++;
-                coachTotalSecondsLeft = COACH_STAGES[coachStageIdx - 1].endRemainingSec;
-            } else {
-                coachStageIdx = 0;
-                coachTotalSecondsLeft = coachSessionMinutes * 60;
-            }
-            updateCoachUI();
-            speakCurrentCoachStage(false);
-        }
-        function resetCoachTimer() {
-            stopCoachTimer();
-            stopCoachSpeech();
-            COACH_STAGES = buildSessionStages(coachSessionMinutes);
-            coachStageIdx = 0;
-            coachTotalSecondsLeft = coachSessionMinutes * 60;
-            updateCoachUI();
-        }
-
+        function nextCoachStage() { stopCoachTimer(); if (coachStageIdx < COACH_STAGES.length - 1) { coachStageIdx++; coachTotalSecondsLeft = COACH_STAGES[coachStageIdx-1].endRemainingSec; } else { coachStageIdx = 0; coachTotalSecondsLeft = coachSessionMinutes * 60; } updateCoachUI(); speakCurrentCoachStage(false); }
+        function resetCoachTimer() { stopCoachTimer(); stopCoachSpeech(); COACH_STAGES = buildSessionStages(coachSessionMinutes); coachStageIdx = 0; coachTotalSecondsLeft = coachSessionMinutes * 60; updateCoachUI(); }
         function closeExerciseDemoModal(e) { if (!e || e.target === e.currentTarget) { stopCoachTimer(); stopCoachSpeech(); document.getElementById('exercise-demo-modal').classList.add('hidden'); } }
 
         function openDedicatedCheckinScreen() {
-            const sel = document.getElementById('quick-exercise-select');
-            sel.innerHTML = aerobicExercisesDB.map(ex => `<option value="${ex.name}">${ex.emoji} ${ex.name}</option>`).join('');
-            renderCheckinHub();
-            showOnlyScreen('screen-checkin-hub');
+            document.getElementById('quick-exercise-select').innerHTML = aerobicExercisesDB.map(ex => `<option value="${ex.name}">${ex.emoji} ${ex.name}</option>`).join('');
+            renderCheckinHub(); showOnlyScreen('screen-checkin-hub');
         }
-
         function backToWelcomeFromCheckin() { showOnlyScreen('screen-welcome'); }
-
         function renderCheckinHub() {
-            const rec = appState.savedRecord;
-            if (!rec?.pretest) return;
-            const totalGoal = rec.totalGoal || 24;
-            const count = getTotalExerciseCount(rec);
-            document.getElementById('checkin-completed-num').textContent = count;
-            document.getElementById('checkin-total-num').textContent = totalGoal;
-            document.getElementById('checkin-progress-bar').style.width = `${Math.min(100, Math.round((count / totalGoal) * 100))}%`;
-            document.getElementById('checkin-pretest-ref-text').textContent = `前測：${rec.pretest.date}｜${rec.pretest.score} 分｜預計後測：${addDaysToDate(rec.pretest.date, 56)}`;
-            document.getElementById('recent-exercise-logs').innerHTML = (rec.exerciseLogs || []).slice(-5).reverse().map(l => `<span class="bg-white text-cocoa-900 px-2.5 py-0.5 rounded-full">第${l.week+1}週 • ${l.exercise} (${l.date})</span>`).join('');
-            const grid = document.getElementById('checkin-weeks-grid');
-            grid.innerHTML = '';
+            const rec = appState.savedRecord; if (!rec?.pretest) return;
+            const totalGoal = rec.totalGoal || 24, count = getTotalExerciseCount(rec);
+            document.getElementById('checkin-completed-num').textContent = count; document.getElementById('checkin-total-num').textContent = totalGoal;
+            document.getElementById('checkin-progress-bar').style.width = `${Math.min(100, Math.round((count/totalGoal)*100))}%`;
+            document.getElementById('checkin-pretest-ref-text').textContent = `前測：${rec.pretest.date}｜${rec.pretest.score} 分｜預計後測：${addDaysToDate(rec.pretest.date,56)}`;
+            document.getElementById('recent-exercise-logs').innerHTML = (rec.exerciseLogs||[]).slice(-5).reverse().map(l => `<span class="bg-white text-cocoa-900 px-2.5 py-0.5 rounded-full">第${l.week+1}週 • ${l.exercise} (${l.date})</span>`).join('');
+            const grid = document.getElementById('checkin-weeks-grid'); grid.innerHTML = '';
             for (let w = 0; w < 8; w++) {
-                const wCount = (rec.exerciseLogs || []).filter(l => l.week === w).length;
+                const wCount = (rec.exerciseLogs||[]).filter(l => l.week === w).length;
                 grid.innerHTML += `<div class="rounded-2xl p-3.5 border-2 ${wCount >= 3 ? 'bg-sage-50 border-sage-500' : 'bg-white border-peach-200'} space-y-2.5"><div class="flex justify-between text-xs font-black"><span>${WEEK_STICKERS[w]} 第 ${w+1} 週</span><span class="text-sage-700">已記 ${wCount} 次</span></div><button type="button" onclick="recordOneExerciseSession(${w})" class="w-full py-2 rounded-xl bg-butter-100 hover:bg-butter-200 text-cocoa-900 border border-honey-400 text-xs font-black cursor-pointer">＋記1次</button></div>`;
             }
         }
-
         function recordOneExerciseSession(forcedWeek = null) {
             if (!appState.savedRecord) return;
             const exName = document.getElementById('quick-exercise-select').value;
             const week = forcedWeek !== null ? forcedWeek : Number(document.getElementById('quick-week-select').value);
-            const today = formatDateSlash(new Date());
             appState.savedRecord.exerciseLogs = appState.savedRecord.exerciseLogs || [];
-            appState.savedRecord.exerciseLogs.push({ week, exercise: exName, date: today });
-            saveRecordToStorage(appState.savedRecord);
-            renderCheckinHub();
-            refreshGlobalStatusUI();
-            showToast(`已記 1 次：第 ${week+1} 週 • ${exName}`);
+            appState.savedRecord.exerciseLogs.push({ week, exercise: exName, date: formatDateSlash(new Date()) });
+            saveRecordToStorage(appState.savedRecord); renderCheckinHub(); refreshGlobalStatusUI(); showToast(`已記 1 次：第 ${week+1} 週 • ${exName}`);
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            loadSavedState();
-            selectTestPhase('pre');
-            refreshGlobalStatusUI();
-        });
+        document.addEventListener('DOMContentLoaded', () => { loadSavedState(); selectTestPhase('pre'); refreshGlobalStatusUI(); });
     </script>
 </body>
 </html>
-目前顯示的是「bdi-exercise-tracker-v12.html」。
+目前顯示的是「index_5_fixed.html」。
