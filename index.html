@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -219,7 +218,7 @@
                     <div class="text-center sm:text-left">
                         <div class="inline-flex items-center gap-2 bg-sage-100 text-sage-700 border border-sage-500/30 px-3 py-0.5 rounded-full text-xs font-black mb-1">
                             <span class="w-2 h-2 rounded-full bg-sage-500 animate-pulse"></span>
-                            <span>青少年情緒與 8 週運動健康追蹤系統（轉介支援＋運動處方版）</span>
+                            <span>青少年情緒與 8 週運動健康追蹤系統（轉介支援＋30項運動處方版）</span>
                         </div>
                         <h1 class="text-2xl md:text-3xl font-black text-cocoa-900 tracking-tight">
                             貝克憂鬱量表 (BDI-II) 🌿
@@ -276,7 +275,7 @@
                     </div>
                     <h2 class="text-xl md:text-2xl font-black text-cocoa-900 leading-snug">請選擇目前要進行的階段</h2>
                     <p class="text-cocoa-700 text-sm md:text-base leading-relaxed font-medium">
-                        <strong>先完成「① 前測」</strong>後，系統會提供個人化解析、<strong>中度以上轉介支援資訊</strong>、<strong>完整 12 項運動三階段示範圖解＋跟練計時器</strong>，並解鎖<strong>「② 運動打卡區」</strong>；滿 8 週後進行<strong>「③ 8 週後測」</strong>！
+                        <strong>先完成「① 前測」</strong>後，系統會提供個人化解析、<strong>中度以上轉介支援資訊</strong>、<strong>完整 30 項運動三階段示範圖解＋跟練計時器</strong>，並解鎖<strong>「② 運動打卡區」</strong>；滿 8 週後進行<strong>「③ 8 週後測」</strong>！
                     </p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <button type="button" id="phase-btn-pre" onclick="selectTestPhase('pre')" class="text-left p-4 rounded-2xl border-2 border-sage-600 bg-sage-50 shadow-sm transition-all cursor-pointer flex items-start gap-3">
@@ -544,12 +543,12 @@
                     <span class="bg-butter-100 text-cocoa-900 border border-honey-400 px-3.5 py-1 rounded-full text-xs font-black">四大指標視覺化雷達圖</span>
                 </div>
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                    <div class="lg:col-span-5 bg-white rounded-3xl border-2 border-peach-200 p-4 flex flex-col items-center space-y-3">
+                    <div class="lg:col-span-5 bg-white rounded-3xl border-2 border-peach-200 p-4 flex flex-col items-center space-y-3 shadow-inner">
                         <div class="flex flex-wrap justify-center gap-2 text-xs font-black">
                             <span class="px-3 py-1 rounded-full bg-sage-50 text-sage-700 border border-sage-300">● 前測身心基準指數</span>
                             <span id="radar-post-legend" class="hidden px-3 py-1 rounded-full bg-berry-50 text-berry-600 border border-berry-300">● 8 週後測身心狀態指數</span>
                         </div>
-                        <div id="radar-svg-container" class="w-full max-w-[300px]"></div>
+                        <div id="radar-svg-container" class="w-full max-w-[330px]"></div>
                     </div>
                     <div id="radar-advice-grid" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                 </div>
@@ -749,7 +748,25 @@
             { id: "seated_upper_cardio", name: "坐姿上肢有氧操／椅子有氧", category: "下肢受傷專用", intensityLabel: "低～中強度", durationTag: "20–30 分鐘", emoji: "🪑", accent: "#059669", poseType: "arms", summary: "專為膝蓋痛、腳踝扭傷設計的坐姿律動。", excludesWhen: ["upper_limb"], tags: ["膝踝受傷可做", "零跳躍"], steps: ["坐滿椅子前 2/3。", "雙臂推舉與開合。", "配合深呼吸。"], safety: "確認椅子穩固不滑動。", videoQuery: "坐姿有氧運動 椅子有氧 教學" },
             { id: "mobility_flow_walk", name: "關節喚醒與慢走交替", category: "低衝擊身心調節", intensityLabel: "極低強度", durationTag: "15–25 分鐘", emoji: "🌱", accent: "#059669", poseType: "arms", summary: "適合考試週或疲倦日，以溫和伸展搭配慢走重啟狀態。", excludesWhen: ["knee_ankle", "indoor_only"], tags: ["考前友善", "零負擔"], steps: ["慢走 3 分鐘後停下伸展胸口。", "轉動髖關節與肩胛。", "重複 4–5 個循環。"], safety: "拉伸至微緊即可，切勿彈震。", videoQuery: "關節伸展 慢走 放鬆 教學" },
             { id: "core_breathing_chair", name: "坐姿核心呼吸與肩頸釋壓", category: "下肢受傷專用", intensityLabel: "極低強度", durationTag: "15–20 分鐘", emoji: "💺", accent: "#0284c7", poseType: "arms", summary: "久坐或下肢固定期也能做的呼吸律動，安定情緒。", excludesWhen: ["back_waist"], tags: ["久坐救星", "安撫焦慮"], steps: ["雙腳平貼地面、坐骨穩固。", "吸氣擴張肋骨、吐氣收腹。", "交替進行聳肩與下沉。"], safety: "若感到頭暈請恢復自然呼吸。", videoQuery: "坐姿 呼吸 放鬆 肩頸 教學" },
-            { id: "beach_or_grass_walk", name: "草地／操場厚底漫步", category: "自然景觀有氧", intensityLabel: "低強度有氧", durationTag: "25–40 分鐘", emoji: "🌾", accent: "#059669", poseType: "legs", summary: "親近草地與陽光，提升副交感神經活性與睡眠品質。", excludesWhen: ["knee_ankle", "indoor_only"], tags: ["親近自然", "助眠放鬆"], steps: ["先確認草地平整無異物。", "放慢步伐感受腳底回饋。", "搭配 4 秒吸氣、6 秒吐氣。"], safety: "若有開放性傷口或過敏請穿鞋。", videoQuery: "自然療癒 散步 接地氣 教學" }
+            { id: "beach_or_grass_walk", name: "草地／操場厚底漫步", category: "自然景觀有氧", intensityLabel: "低強度有氧", durationTag: "25–40 分鐘", emoji: "🌾", accent: "#059669", poseType: "legs", summary: "親近草地與陽光，提升副交感神經活性與睡眠品質。", excludesWhen: ["knee_ankle", "indoor_only"], tags: ["親近自然", "助眠放鬆"], steps: ["先確認草地平整無異物。", "放慢步伐感受腳底回饋。", "搭配 4 秒吸氣、6 秒吐氣。"], safety: "若有開放性傷口或過敏請穿鞋。", videoQuery: "自然療癒 散步 接地氣 教學" },
+            { id: "elliptical_machine", name: "滑步機／橢圓機有氧", category: "器材低衝擊", intensityLabel: "低～中高可調", durationTag: "25–40 分鐘", emoji: "⚙️", accent: "#0284c7", poseType: "legs", summary: "雙腳全程不離踏板，流暢滑動且有效保護膝蓋與脊椎。", excludesWhen: ["no_equipment", "indoor_only"], tags: ["護膝神器", "全身協調"], steps: ["雙手輕握把手、背部打直。", "重心平均落在全腳掌。", "避免只用腳尖發力。"], safety: "下機前請先讓機器完全停止。", videoQuery: "橢圓機 滑步機 正確姿勢 教學" },
+            { id: "outdoor_cycling", name: "戶外腳踏車騎行", category: "自然景觀有氧", intensityLabel: "低～中強度", durationTag: "30–60 分鐘", emoji: "🚲", accent: "#059669", poseType: "legs", summary: "迎著微風穿梭河濱步道，兼具心肺訓練與視覺紓壓。", excludesWhen: ["no_equipment", "indoor_only"], tags: ["戶外紓壓", "護關節"], steps: ["配戴安全帽並檢查煞車。", "維持輕快迴轉速避免重踩。", "視線留意前方路況與行人。"], safety: "夜間騎行請開啟前後車燈。", videoQuery: "河濱騎腳踏車 正確姿勢 教學" },
+            { id: "ultra_slow_jog", name: "超慢跑（節拍器原地跑）", category: "居家趣味有氧", intensityLabel: "低～中強度", durationTag: "20–30 分鐘", emoji: "👟", accent: "#e11d48", poseType: "legs", summary: "以每分鐘約 180 步的小碎步輕快律動，追劇也能輕鬆完成。", excludesWhen: ["knee_ankle", "no_jump"], tags: ["居家友善", "不喘好上手"], steps: ["前腳掌先落地、腳跟輕點地。", "膝蓋微彎保持彈性。", "配合 180 BPM 節拍器微笑跑。"], safety: "請在瑜珈墊上進行以吸震護踝。", videoQuery: "超慢跑 180步頻 正確姿勢 教學" },
+            { id: "low_impact_aerobics", name: "零跳躍居家有氧操", category: "居家趣味有氧", intensityLabel: "低～中強度", durationTag: "20–30 分鐘", emoji: "🎵", accent: "#e11d48", poseType: "arms", summary: "全程無跳躍動作，不怕吵到樓下鄰居也能暢快流汗。", excludesWhen: ["knee_ankle"], tags: ["靜音不擾鄰", "免器材"], steps: ["踏步抬膝與側步點地交替。", "雙臂配合節拍向上伸展。", "隨時補充小口溫水。"], safety: "保持室內通風良好。", videoQuery: "無跳躍 居家有氧 20分鐘 教學" },
+            { id: "badminton_leisure", name: "羽球輕鬆對打", category: "球類互動有氧", intensityLabel: "中等強度", durationTag: "30–50 分鐘", emoji: "🏸", accent: "#f59e0b", poseType: "arms", summary: "與朋友歡樂對打，大幅提升社交連結與專注力。", excludesWhen: ["upper_limb", "knee_ankle", "indoor_only", "no_equipment"], tags: ["同儕互動", "趣味性高"], steps: ["暖身特別加強手腕與肩關節。", "以高遠球與平球輕鬆來回。", "注意腳步交叉勿扭傷腳踝。"], safety: "請穿著抓地力佳的球鞋。", videoQuery: "羽毛球 基礎暖身 對打 教學" },
+            { id: "table_tennis", name: "桌球／乒乓球互動", category: "球類互動有氧", intensityLabel: "低～中強度", durationTag: "30–45 分鐘", emoji: "🏓", accent: "#f59e0b", poseType: "arms", summary: "訓練手眼協調與反應速度，運動傷害風險極低。", excludesWhen: ["upper_limb", "indoor_only", "no_equipment"], tags: ["反應訓練", "低衝擊"], steps: ["持拍放鬆、重心微降。", "專注球體旋轉與落點。", "每局結束休息伸展前臂。"], safety: "避免過度後仰救球以防跌倒。", videoQuery: "桌球 初學者 正手攻球 教學" },
+            { id: "basketball_shooting", name: "籃球投籃與運球練習", category: "球類互動有氧", intensityLabel: "中強度", durationTag: "30–45 分鐘", emoji: "🏀", accent: "#f59e0b", poseType: "arms", summary: "不一定要激烈鬥牛，純投籃與運球也能獲得滿滿成就感。", excludesWhen: ["upper_limb", "knee_ankle", "indoor_only", "no_equipment"], tags: ["成就感高", "戶外活力"], steps: ["從罰球線近距離投籃熱身。", "練習左右手交替原地運球。", "撿球時保持小跑或快走節奏。"], safety: "場地濕滑時請勿進行。", videoQuery: "籃球 基礎投籃 姿勢教學" },
+            { id: "jump_rope_basic", name: "跳繩有氧（間歇式）", category: "高效率心肺", intensityLabel: "中～高強度", durationTag: "15–20 分鐘", emoji: "🪢", accent: "#be123c", poseType: "legs", summary: "極高效率燃脂與刺激多巴胺分泌，跳 1 分鐘休 1 分鐘即可。", excludesWhen: ["knee_ankle", "no_jump", "asthma_breath", "no_equipment"], tags: ["短時高效", "釋放壓力"], steps: ["手腕帶動甩繩而非整個手臂。", "起跳高度約 2–3 公分即可。", "前腳掌輕巧緩衝著地。"], safety: "務必穿著氣墊運動鞋於平整地面跳躍。", videoQuery: "新手跳繩 正確姿勢 不傷膝蓋 教學" },
+            { id: "easy_jogging", name: "輕鬆慢跑（可對話速度）", category: "高效率心肺", intensityLabel: "中等強度", durationTag: "20–35 分鐘", emoji: "🏃", accent: "#059669", poseType: "legs", summary: "以「邊跑能邊說出完整句子」的速度進行，穩定分泌腦內啡。", excludesWhen: ["knee_ankle", "indoor_only", "asthma_breath"], tags: ["腦內啡分泌", "免器材"], steps: ["跑前 5 分鐘先快走暖身。", "肩膀下沉不聳肩。", "跑後確實伸展小腿與大腿前側。"], safety: "若出現膝蓋外側疼痛請立即改走。", videoQuery: "新手慢跑 呼吸節奏 教學" },
+            { id: "stair_step_up", name: "居家登階運動（Step-Up）", category: "居家趣味有氧", intensityLabel: "中等強度", durationTag: "15–25 分鐘", emoji: "🪜", accent: "#0284c7", poseType: "legs", summary: "利用穩固矮階或樓梯第一階交替上下，強化心肺與下半身。", excludesWhen: ["knee_ankle", "indoor_only"], tags: ["強化下肢", "不佔空間"], steps: ["整個腳掌踩穩階面再發力。", "上下節奏保持穩定一致。", "左右腳輪流領先啟動。"], safety: "確認踏階穩固防滑，勿踩空。", videoQuery: "居家登階運動 正確姿勢 教學" },
+            { id: "shadow_boxing", name: "無器材拳擊有氧（Shadow Boxing）", category: "居家趣味有氧", intensityLabel: "中～高強度", durationTag: "20–30 分鐘", emoji: "🥊", accent: "#e11d48", poseType: "arms", summary: "揮拳閃躲的動作極度紓壓，把煩悶情緒一次打出去！", excludesWhen: ["upper_limb", "asthma_breath"], tags: ["超強紓壓", "房間可練"], steps: ["雙腳前後站穩、收緊核心。", "出拳時呼氣並帶動腰胯旋轉。", "手肘微彎勿鎖死關節。"], safety: "注意周圍環境避免揮到物品。", videoQuery: "居家拳擊有氧 初學者 紓壓 教學" },
+            { id: "aqua_aerobics", name: "水中有氧韻律操", category: "水中護關節", intensityLabel: "低～中強度", durationTag: "30–45 分鐘", emoji: "💧", accent: "#0284c7", poseType: "arms", summary: "利用水的阻力進行抬腿與推水，清涼有趣且零關節衝擊。", excludesWhen: ["no_water", "indoor_only"], tags: ["清涼消暑", "護膝護腰"], steps: ["在及胸水深保持身體穩定。", "雙手向前推動水面製造阻力。", "搭配水中原地踏步抬膝。"], safety: "不會游泳者亦可於淺水區進行。", videoQuery: "水中有氧運動 基礎動作 教學" },
+            { id: "wall_pushup_circuit", name: "牆面扶地挺身與循環操", category: "低衝擊身心調節", intensityLabel: "低強度", durationTag: "15–20 分鐘", emoji: "🧱", accent: "#059669", poseType: "arms", summary: "非常溫和的入門肌耐力循環，適合體力較弱的日子。", excludesWhen: ["upper_limb"], tags: ["新手零門檻", "房間可做"], steps: ["雙手貼牆與肩同高。", "身體成一直線緩慢靠近牆面。", "呼氣推回起始位置。"], safety: "腳跟勿離地過高以防滑倒。", videoQuery: "推牆伏地挺身 新手 教學" },
+            { id: "resistance_band_flow", name: "彈力帶全身律動", category: "器材低衝擊", intensityLabel: "低～中強度", durationTag: "20–30 分鐘", emoji: "🎗️", accent: "#0284c7", poseType: "arms", summary: "一條輕便彈力帶就能練遍肩背與臀腿，改善駝背。", excludesWhen: ["no_equipment", "upper_limb"], tags: ["改善駝背", "器材輕便"], steps: ["選擇適合自身張力的磅數。", "動作緩慢控制回彈速度。", "發力時吐氣、還原時吸氣。"], safety: "避免將彈力帶對準臉部方向拉扯。", videoQuery: "彈力帶 全身伸展 訓練 教學" },
+            { id: "hiking_trail", name: "森林步道／郊山健行", category: "自然景觀有氧", intensityLabel: "中等強度", durationTag: "45–90 分鐘", emoji: "⛰️", accent: "#059669", poseType: "legs", summary: "沉浸於芬多精與開闊視野，研究證實能大幅降低壓力荷爾蒙。", excludesWhen: ["knee_ankle", "indoor_only"], tags: ["森林療癒", "假日首選"], steps: ["選擇坡度平緩的親山步道。", "上坡小步慢走、下坡放慢重心。", "攜帶足夠飲水與防曬用品。"], safety: "建議結伴同行並留意天氣變化。", videoQuery: "郊山健行 新手裝備 姿勢 教學" },
+            { id: "skating_inline", name: "直排輪／滑板輕鬆滑行", category: "戶外趣味有氧", intensityLabel: "中等強度", durationTag: "30–45 分鐘", emoji: "🛹", accent: "#f59e0b", poseType: "legs", summary: "訓練核心平衡與協調性，乘風滑行的感覺非常暢快。", excludesWhen: ["knee_ankle", "indoor_only", "no_equipment"], tags: ["平衡訓練", "青春活力"], steps: ["務必配戴護具與安全帽。", "膝蓋微彎降低重心。", "在空曠平整的公園場地練習。"], safety: "切勿於汽機車道滑行。", videoQuery: "滑板 直排輪 新手安全護具 教學" },
+            { id: "foam_roller_relax", name: "滾筒筋膜放鬆與深呼吸", category: "恢復與身心調節", intensityLabel: "極低強度", durationTag: "15–20 分鐘", emoji: "🌀", accent: "#0284c7", poseType: "legs", summary: "適合高強度運動後或肌肉緊繃日，溫和釋放身心壓力。", excludesWhen: ["no_equipment"], tags: ["睡前放鬆", "緩解痠痛"], steps: ["針對小腿、大腿外側緩慢滾動。", "遇到痠痛點停留 20 秒深呼吸。", "切勿直接滾壓關節骨頭處。"], safety: "急性拉傷或發炎紅腫部位請避開。", videoQuery: "瑜珈滾筒 放鬆教學 初學者" },
+            { id: "morning_stretch_sun", name: "晨間陽光伸展操（5–15分鐘）", category: "恢復與身心調節", intensityLabel: "極低強度", durationTag: "10–15 分鐘", emoji: "☀️", accent: "#f59e0b", poseType: "arms", summary: "起床後在窗邊曬 10 分鐘太陽並伸展，校準生理時鐘助眠。", excludesWhen: [], tags: ["校準生理時鐘", "起床開機"], steps: ["雙手向上延伸展開胸腔。", "左右側彎伸展腰側。", "配合 5 次深長腹式呼吸。"], safety: "早晨肌肉較緊，動作請循序漸進。", videoQuery: "晨間伸展 10分鐘 喚醒身體 教學" }
         ];
 
         let appState = {
@@ -1071,10 +1088,74 @@
             const postM = rec?.posttest ? computeFourRadarMetrics(rec.posttest.answers) : null;
             const curM = isPost && postM ? postM : preM;
             document.getElementById('radar-post-legend').classList.toggle('hidden', !postM);
-            const toPts = m => `${150},${136-(m.emotion/100)*96} ${150+(m.rhythm/100)*96},${136} ${150},${136+(m.resilience/100)*96} ${150-(m.focus/100)*96},${136}`;
-            const prePoly = `<polygon points="${toPts(preM)}" fill="rgba(5,150,105,0.22)" stroke="#059669" stroke-width="3"/>`;
-            const postPoly = postM ? `<polygon points="${toPts(postM)}" fill="rgba(225,29,72,0.26)" stroke="#be123c" stroke-width="3"/>` : '';
-            document.getElementById('radar-svg-container').innerHTML = `<svg viewBox="0 0 300 278" class="w-full h-auto"><polygon points="150,24 262,136 150,248 38,136" fill="#fffaf5" stroke="#fed7aa" stroke-width="1.5"/>${prePoly}${postPoly}<text x="150" y="16" text-anchor="middle" font-size="11" font-weight="900" fill="#3f2a22">情緒活力</text><text x="296" y="132" text-anchor="end" font-size="11" font-weight="900" fill="#3f2a22">生理節奏</text><text x="150" y="258" text-anchor="middle" font-size="11" font-weight="900" fill="#3f2a22">心理復原力</text><text x="4" y="132" text-anchor="start" font-size="11" font-weight="900" fill="#3f2a22">專注信念</text></svg>`;
+
+            const cx = 160, cy = 152, R = 98;
+            const ringPts = ratio => `${cx},${cy - R*ratio} ${cx + R*ratio},${cy} ${cx},${cy + R*ratio} ${cx - R*ratio},${cy}`;
+            const dataPts = m => `${cx},${cy - (m.emotion/100)*R} ${cx + (m.rhythm/100)*R},${cy} ${cx},${cy + (m.resilience/100)*R} ${cx - (m.focus/100)*R},${cy}`;
+            const vertexArr = m => [
+                { x: cx, y: cy - (m.emotion/100)*R, val: m.emotion },
+                { x: cx + (m.rhythm/100)*R, y: cy, val: m.rhythm },
+                { x: cx, y: cy + (m.resilience/100)*R, val: m.resilience },
+                { x: cx - (m.focus/100)*R, y: cy, val: m.focus }
+            ];
+
+            const preV = vertexArr(preM);
+            const preDots = preV.map(v => `<circle cx="${v.x}" cy="${v.y}" r="5.5" fill="#059669" stroke="#ffffff" stroke-width="2" filter="url(#radarShadow)"/>`).join('');
+            const postV = postM ? vertexArr(postM) : [];
+            const postDots = postM ? postV.map(v => `<circle cx="${v.x}" cy="${v.y}" r="5.5" fill="#e11d48" stroke="#ffffff" stroke-width="2" filter="url(#radarShadow)"/>`).join('') : '';
+
+            const ringsHtml = [1.0, 0.75, 0.5, 0.25].map((r, i) => `
+                <polygon points="${ringPts(r)}" fill="${i % 2 === 0 ? '#fffaf5' : '#fef3c7'}" fill-opacity="${i % 2 === 0 ? '0.85' : '0.35'}" stroke="#fed7aa" stroke-width="${r === 1 ? '2' : '1.2'}" ${r < 1 ? 'stroke-dasharray="4 3"' : ''}/>
+            `).join('');
+
+            const scaleLabels = [100, 75, 50, 25].map((val, i) => `
+                <text x="${cx + 6}" y="${cy - R*(val/100) + 4}" font-size="9" font-weight="700" fill="#9c715f">${val}</text>
+            `).join('');
+
+            const prePoly = `<polygon points="${dataPts(preM)}" fill="url(#preGrad)" stroke="#059669" stroke-width="2.8" stroke-linejoin="round" filter="url(#radarShadow)"/>`;
+            const postPoly = postM ? `<polygon points="${dataPts(postM)}" fill="url(#postGrad)" stroke="#be123c" stroke-width="2.8" stroke-linejoin="round" filter="url(#radarShadow)"/>` : '';
+
+            document.getElementById('radar-svg-container').innerHTML = `
+                <svg viewBox="0 0 320 304" class="w-full h-auto">
+                    <defs>
+                        <radialGradient id="preGrad" cx="50%" cy="50%" r="60%">
+                            <stop offset="0%" stop-color="#10b981" stop-opacity="0.42"/>
+                            <stop offset="100%" stop-color="#059669" stop-opacity="0.16"/>
+                        </radialGradient>
+                        <radialGradient id="postGrad" cx="50%" cy="50%" r="60%">
+                            <stop offset="0%" stop-color="#fb7185" stop-opacity="0.46"/>
+                            <stop offset="100%" stop-color="#e11d48" stop-opacity="0.20"/>
+                        </radialGradient>
+                        <filter id="radarShadow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#3f2a22" flood-opacity="0.18"/>
+                        </filter>
+                    </defs>
+                    ${ringsHtml}
+                    <line x1="${cx}" y1="${cy - R}" x2="${cx}" y2="${cy + R}" stroke="#fde68a" stroke-width="1.5"/>
+                    <line x1="${cx - R}" y1="${cy}" x2="${cx + R}" y2="${cy}" stroke="#fde68a" stroke-width="1.5"/>
+                    ${scaleLabels}
+                    ${prePoly}
+                    ${postPoly}
+                    ${preDots}
+                    ${postDots}
+                    <g transform="translate(${cx}, ${cy - R - 26})">
+                        <rect x="-42" y="-12" width="84" height="24" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+                        <text x="0" y="4" text-anchor="middle" font-size="11" font-weight="900" fill="#047857">情緒活力 ${curM.emotion}</text>
+                    </g>
+                    <g transform="translate(${cx + R + 32}, ${cy})">
+                        <rect x="-40" y="-12" width="80" height="24" rx="12" fill="#fefce8" stroke="#f59e0b" stroke-width="1.5"/>
+                        <text x="0" y="4" text-anchor="middle" font-size="10.5" font-weight="900" fill="#b45309">生理節奏 ${curM.rhythm}</text>
+                    </g>
+                    <g transform="translate(${cx}, ${cy + R + 26})">
+                        <rect x="-46" y="-12" width="92" height="24" rx="12" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.5"/>
+                        <text x="0" y="4" text-anchor="middle" font-size="11" font-weight="900" fill="#e11d48">心理復原力 ${curM.resilience}</text>
+                    </g>
+                    <g transform="translate(${cx - R - 32}, ${cy})">
+                        <rect x="-40" y="-12" width="80" height="24" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
+                        <text x="0" y="4" text-anchor="middle" font-size="10.5" font-weight="900" fill="#3f2a22">專注信念 ${curM.focus}</text>
+                    </g>
+                </svg>
+            `;
             const cards = [
                 { icon: 'fa-person-running text-berry-600', title: '運動處方與活力喚醒', score: curM.emotion, tip: '從低門檻有氧起步，搭配喜歡音樂。' },
                 { icon: 'fa-moon text-berry-600', title: '睡眠與生理節奏調整', score: curM.rhythm, tip: '固定作息，睡前 1 小時遠離藍光。' },
@@ -1245,4 +1326,3 @@
     </script>
 </body>
 </html>
-目前顯示的是「index_5_fixed.html」。
