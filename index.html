@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>青少年 BDI 貝克憂鬱量表 &amp; 8週運動健康追蹤系統</title>
+    <title>心晴充電站｜青少年 BDI-II 貝克憂鬱量表 &amp; 8週運動健康追蹤</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -237,10 +237,10 @@
                     <div class="text-center sm:text-left">
                         <div class="inline-flex items-center gap-2 bg-sage-100 text-sage-700 border border-sage-500/30 px-3 py-0.5 rounded-full text-xs font-black mb-1">
                             <span class="w-2 h-2 rounded-full bg-sage-500 animate-pulse"></span>
-                            <span>青少年情緒與 8 週運動健康追蹤系統（轉介支援＋30項運動處方版）</span>
+                            <span>青少年 BDI-II 貝克憂鬱量表 &amp; 8 週運動健康追蹤系統（轉介支援＋30項運動處方版）</span>
                         </div>
                         <h1 class="text-2xl md:text-3xl font-black text-cocoa-900 tracking-tight">
-                            貝克憂鬱量表 (BDI-II) 🌿
+                            心晴充電站・動出好心情 🌈
                         </h1>
                     </div>
                 </div>
@@ -1820,11 +1820,10 @@
     <script>
         // 版權保護：阻擋右鍵、複製、選取與常見檢視原始碼快捷鍵（一般使用者無法直接複製）
         (function () {
-            let lastWarn = 0;
+            let warnShownOnce = false;
             function warn() {
-                const now = Date.now();
-                if (now - lastWarn < 2500) return;
-                lastWarn = now;
+                if (warnShownOnce) return;
+                warnShownOnce = true;
                 if (typeof showToast === 'function') showToast('本作品版權所有，未經授權禁止複製。', 'fa-lock text-honey-400');
             }
             function isEditable(el) {
@@ -1846,4 +1845,4 @@
     </script>
 </body>
 </html>
-目前顯示的是「index.html」。
+目前顯示的是「index_once_toast.html」。
